@@ -6,15 +6,40 @@ export default function AccountPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const registering = searchParams.get('mode') === 'register';
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
   function switchForm() {
     setMessage('');
+    setError('');
     setSearchParams(registering ? {} : { mode: 'register' });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setMessage('Account access is not available yet. No account was created or logged in.');
+    if (busy) return;
+    setMessage('');
+    setError('');
+    if (!registering) {
+      setMessage('Login will be available in the next stage.');
+      return;
+    }
+    const form = event.currentTarget;
+    setBusy(true);
+    try {
+      const response = await fetch('/api/register.php', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Registration failed.');
+      form.reset();
+      setMessage(data.message);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -24,8 +49,9 @@ export default function AccountPage() {
           <Card.Body>
             <h1 className="h3">{registering ? 'Create an account' : 'Log in'}</h1>
             <p>{registering ? 'Save your food discoveries or list your restaurant.' : 'Welcome back to TasteJourney.'}</p>
-            <p className="small text-body-secondary">Preview only. Account registration and login are not available yet.</p>
+            {!registering && <p className="small text-body-secondary">Login is not available yet. You can create an account now.</p>}
             {message && <Alert variant="info" role="status">{message}</Alert>}
+            {error && <Alert variant="danger">{error}</Alert>}
 
             <Form key={registering ? 'register' : 'login'} onSubmit={handleSubmit}>
               {registering && (
@@ -54,12 +80,12 @@ export default function AccountPage() {
                   </Form.Select>
                 </Form.Group>
               )}
-              <Button type="submit">{registering ? 'Register' : 'Log in'}</Button>
+              <Button type="submit" disabled={busy}>{busy ? 'Creating account...' : registering ? 'Register' : 'Log in'}</Button>
             </Form>
 
             <p className="mt-3 mb-0">
               {registering ? 'Already have an account?' : 'New to TasteJourney?'}{' '}
-              <Button variant="link" className="p-0" onClick={switchForm}>
+              <Button variant="link" className="p-0" disabled={busy} onClick={switchForm}>
                 {registering ? 'Log in instead' : 'Create an account'}
               </Button>
             </p>

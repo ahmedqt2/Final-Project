@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 4 of the 25-step schedule — account forms
+## Current stage: Step 5 of the 25-step schedule — account registration
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Temporary JavaScript data files have been removed. Login and registration forms are present as previews; saving accounts and authenticating users come next. Maps, restaurant management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Registration saves new accounts with hashed passwords. Login is still a preview; sessions and authentication come next. Maps, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -248,5 +248,27 @@ Suggested commit message:
 Add login and registration forms with basic validation
 ```
 
-No commits or pushes were made automatically. Step 4 is complete; 21 steps remain.
-Next: PHP registration with password hashing and a users table.
+### Step 5 of the 25-step schedule: account registration
+
+- Add a users table in the separate starter database; reimport database/tastejourney.sql to add it on another machine.
+- Add backend/register.php accepting POST form fields, validating them on the server, and inserting with mysqli execute_query placeholders.
+- Use PHP's password_hash with bcrypt. Only traveler and owner accounts can be registered publicly.
+- Reject duplicate emails with 409 and invalid fields with 400; never return password hashes.
+- AccountPage sends FormData with fetch, displays errors/success, clears a successful form and prevents duplicate clicks while waiting.
+- Login still shows a placeholder message. Registration does not start a session yet.
+
+Checked: PHP syntax, production build, registration 201, duplicate email 409,
+invalid name/email/password/role 400, unsupported method 405, and stored password
+verification. A temporary test account was removed after checking. Browser checks
+confirmed that PHP validation errors appear in the form.
+
+Read src/pages/AccountPage.jsx, backend/register.php and the users table in database/tastejourney.sql.
+
+Suggested commit message:
+
+```text
+Connect registration to PHP and store hashed passwords
+```
+
+No commits or pushes were made automatically. Step 5 is complete; 20 steps remain.
+Next: login with password verification and PHP sessions.

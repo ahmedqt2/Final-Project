@@ -3,6 +3,14 @@ CREATE DATABASE IF NOT EXISTS tastejourney_starter
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE tastejourney_starter;
 
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('traveler', 'owner', 'admin') NOT NULL DEFAULT 'traveler'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS countries (
   id VARCHAR(50) PRIMARY KEY,
   name VARCHAR(100) NOT NULL

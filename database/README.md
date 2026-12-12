@@ -3,6 +3,9 @@
 Import `tastejourney.sql` through phpMyAdmin's Import tab. It creates
 `tastejourney_starter` with countries, dishes and a foreign key between them.
 It adds the same seven countries and seven dishes used by the React examples.
+It also creates a users table for registered accounts. Reimport the SQL file after
+updating to Step 5 to add that table; existing records are preserved. No sample
+accounts are inserted, and backend/register.php hashes new passwords.
 
 Copy `backend/config.example.php` to `backend/config.php` and enter your local
 MySQL settings. The real config file is ignored by Git. Start MySQL and run the
