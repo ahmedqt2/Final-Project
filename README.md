@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 3 of the 25-step schedule — dishes from MySQL
+## Current stage: Step 4 of the 25-step schedule — account forms
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Temporary JavaScript data files have been removed. Maps, accounts, restaurant management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Temporary JavaScript data files have been removed. Login and registration forms are present as previews; saving accounts and authenticating users come next. Maps, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -225,5 +225,28 @@ Suggested commit message:
 Load dishes from MySQL and display them across React pages
 ```
 
-No commits or pushes were made automatically. Step 3 is complete; 22 steps remain.
-The next stage is the registration and login forms.
+### Step 4 of the 25-step schedule: login and registration forms
+
+- Add src/pages/AccountPage.jsx using React Bootstrap Form controls and native browser validation.
+- Add /account and an Account link in the header.
+- Use /account?mode=register for registration, including name, email, password and account type.
+- Show email and password for login. Registration requires an eight-character minimum password.
+- Reset form fields when switching modes. Do not save account data or pretend users are logged in.
+
+The submit handler currently prevents navigation and displays a preview notice.
+No authentication endpoints, user tables, or account records are added in this stage.
+Server-side validation and actual account creation are the next step.
+
+Checked: production build, login/registration switching, refreshing a registration URL,
+browser rejection of an empty required field, and the notice after submitting a filled form.
+
+Read src/pages/AccountPage.jsx and the AccountPage import, navigation link and route in src/App.jsx.
+
+Suggested commit message:
+
+```text
+Add login and registration forms with basic validation
+```
+
+No commits or pushes were made automatically. Step 4 is complete; 21 steps remain.
+Next: PHP registration with password hashing and a users table.

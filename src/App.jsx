@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage.jsx';
 import CountryPage from './pages/CountryPage.jsx';
 import DishPage from './pages/DishPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import AccountPage from './pages/AccountPage.jsx';
 
 export default function App() {
   const [countries, setCountries] = useState(null);
@@ -38,6 +39,7 @@ export default function App() {
           <Navbar.Brand as={Link} to="/">TasteJourney</Navbar.Brand>
           <Nav>
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
+            <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
           </Nav>
         </Container>
       </Navbar>
@@ -49,6 +51,7 @@ export default function App() {
           <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
           <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         )}
