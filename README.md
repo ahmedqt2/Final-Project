@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: React loads countries from PHP
+## Current stage: Step 3 of the 25-step schedule — dishes from MySQL
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads countries from PHP and MySQL. Dishes still come from src/data/dishes.js. Loading dishes from MySQL, maps, accounts, restaurant management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Temporary JavaScript data files have been removed. Maps, accounts, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -55,8 +55,8 @@ index.html          The HTML container for React
 src/main.jsx        Starts React and loads Bootstrap
 src/App.jsx         Defines the navbar and page routes
 src/pages/          Home, country, dish and not-found components
-src/data/dishes.js   Dish examples linked to countries by countryId
 backend/countries.php  Returns countries from MySQL as JSON
+backend/dishes.php   Returns dishes from MySQL as JSON
 backend/index.php   Checks the database connection
 backend/db.php      Opens the mysqli connection
 backend/config.example.php  Example local settings
@@ -71,7 +71,7 @@ vite.config.js      React development server settings
 - [x] Add country buttons and practise React state.
 - [x] Add separate country and dish pages with React Router.
 - [x] Create database tables and a basic mysqli connection.
-- [ ] Read countries and dishes through PHP and display them in React.
+- [x] Read countries and dishes through PHP and display them in React.
 - [ ] Add map selection using Leaflet.
 - [ ] Add registration, login and PHP sessions.
 - [ ] Add owner restaurant submissions and administrator approval.
@@ -201,4 +201,29 @@ Suggested commit message:
 Fetch countries from PHP and share them between React pages
 ```
 
-No commits were made automatically. The next development stage loads dishes from MySQL.
+### Step 3 of the agreed 25-step schedule: dishes from MySQL
+
+The earlier step headings above describe the original starter history. For the
+current 25-step schedule, the countries endpoint was step 1, fetching countries
+in React was step 2, and this update is step 3.
+
+- Add backend/dishes.php: a GET endpoint returning dish IDs, country IDs, names and descriptions.
+- Extend App's loading function to fetch dishes and wait for both datasets before rendering pages.
+- Pass dishes as props to HomePage, CountryPage and DishPage.
+- Remove src/data/dishes.js; MySQL now supplies all country and dish data.
+
+Checked: PHP syntax, production build, seven dishes returned as JSON through Vite's
+proxy, POST rejected with 405, a direct Italy dish URL, the Italy dish list, and the
+Japan homepage preview. No database changes were needed.
+
+Read these files for this stage: backend/dishes.php, src/App.jsx, and the three page
+components in src/pages/.
+
+Suggested commit message:
+
+```text
+Load dishes from MySQL and display them across React pages
+```
+
+No commits or pushes were made automatically. Step 3 is complete; 22 steps remain.
+The next stage is the registration and login forms.

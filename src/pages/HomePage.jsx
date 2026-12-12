@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, Card, Stack } from 'react-bootstrap';
-import dishes from '../data/dishes.js';
 
-export default function HomePage({ countries }) {
+export default function HomePage({ countries, dishes }) {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const selectedDish = dishes.find((dish) => dish.countryId === selectedCountry?.id);
 

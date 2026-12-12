@@ -8,21 +8,26 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
   const [countries, setCountries] = useState(null);
+  const [dishes, setDishes] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
-    async function loadCountries() {
+    async function loadData() {
       try {
         const response = await fetch('/api/countries.php', { signal: controller.signal });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not load countries.');
         setCountries(data);
+        const dishResponse = await fetch('/api/dishes.php', { signal: controller.signal });
+        const dishData = await dishResponse.json();
+        if (!dishResponse.ok) throw new Error(dishData.error || 'Could not load dishes.');
+        setDishes(dishData);
       } catch (error) {
         if (!controller.signal.aborted) setError(error.message);
       }
     }
-    loadCountries();
+    loadData();
     return () => controller.abort();
   }, []);
 
@@ -39,11 +44,11 @@ export default function App() {
 
       <Container as="main" className="py-5">
         {error ? <Alert variant="danger">{error} Check that PHP and MySQL are running.</Alert>
-          : countries === null ? <p role="status">Loading countries...</p> : (
+          : countries === null || dishes === null ? <p role="status">Loading countries and dishes...</p> : (
         <Routes>
-          <Route path="/" element={<HomePage countries={countries} />} />
-          <Route path="/countries/:countryId" element={<CountryPage countries={countries} />} />
-          <Route path="/dishes/:dishId" element={<DishPage countries={countries} />} />
+          <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
+          <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
+          <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         )}
