@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: countries endpoint
+## Current stage: React loads countries from PHP
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React and PHP are not connected yet. Country and dish examples currently come from src/data/countries.js and src/data/dishes.js. Loading database rows into React, maps, accounts, restaurant management, favorites and ratings will be added in later stages.
+React now loads countries from PHP and MySQL. Dishes still come from src/data/dishes.js. Loading dishes from MySQL, maps, accounts, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -55,8 +55,8 @@ index.html          The HTML container for React
 src/main.jsx        Starts React and loads Bootstrap
 src/App.jsx         Defines the navbar and page routes
 src/pages/          Home, country, dish and not-found components
-src/data/countries.js  Country examples
 src/data/dishes.js   Dish examples linked to countries by countryId
+backend/countries.php  Returns countries from MySQL as JSON
 backend/index.php   Checks the database connection
 backend/db.php      Opens the mysqli connection
 backend/config.example.php  Example local settings
@@ -181,5 +181,24 @@ Suggested commit message:
 Add PHP endpoint to return countries from MySQL
 ```
 
-No commits were made automatically. The next step is fetching countries from React.
-React still uses the local example arrays.
+### Step 6: fetch countries in React
+
+- App uses useEffect and fetch to load countries once, storing them with useState.
+- Pass countries to the home, country and dish pages as props.
+- Show loading, request-error and empty-country messages.
+- Vite forwards /api requests to PHP on port 8001; no CORS configuration is needed.
+- Remove src/data/countries.js. Dishes still use their example array.
+
+Run both servers in separate terminals: npm.cmd run dev for React, and the XAMPP
+PHP command documented above for the backend. MySQL must be running too.
+
+Checked: production build, seven countries returned through Vite's proxy, homepage
+country buttons, Italy preview, navigation to Italy, and refreshing the country URL.
+
+Suggested commit message:
+
+```text
+Fetch countries from PHP and share them between React pages
+```
+
+No commits were made automatically. The next development stage loads dishes from MySQL.

@@ -1,10 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { Card } from 'react-bootstrap';
-import countries from '../data/countries.js';
 import dishes from '../data/dishes.js';
 import NotFoundPage from './NotFoundPage.jsx';
 
-export default function DishPage() {
+export default function DishPage({ countries }) {
   const { dishId } = useParams();
   const dish = dishes.find((item) => item.id === dishId);
   if (!dish) return <NotFoundPage title="Dish not found" />;

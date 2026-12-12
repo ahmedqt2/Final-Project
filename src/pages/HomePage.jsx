@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, Card, Stack } from 'react-bootstrap';
-import countries from '../data/countries.js';
 import dishes from '../data/dishes.js';
 
-export default function HomePage() {
+export default function HomePage({ countries }) {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const selectedDish = dishes.find((dish) => dish.countryId === selectedCountry?.id);
 
@@ -15,6 +14,7 @@ export default function HomePage() {
 
       <section className="mt-4" aria-labelledby="country-heading">
         <h2 id="country-heading" className="h4">Choose a country</h2>
+        {countries.length === 0 && <p>No countries have been added yet.</p>}
 
         <Stack direction="horizontal" gap={2} className="flex-wrap my-3">
           {countries.map((country) => (

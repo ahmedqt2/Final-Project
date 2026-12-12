@@ -1,10 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { Button, Card, Col, Row } from 'react-bootstrap';
-import countries from '../data/countries.js';
 import dishes from '../data/dishes.js';
 import NotFoundPage from './NotFoundPage.jsx';
 
-export default function CountryPage() {
+export default function CountryPage({ countries }) {
   // The URL /countries/italy gives countryId the value 'italy'.
   const { countryId } = useParams();
   const country = countries.find((item) => item.id === countryId);

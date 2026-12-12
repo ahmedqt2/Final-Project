@@ -6,6 +6,12 @@ export default defineConfig({
   server: {
     port: 5176,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8001',
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
     fs: { deny: ['.env', '.env.*', '**/.git/**', '**/backend/**', '**/database/**'] },
   },
 });
