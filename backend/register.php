@@ -43,7 +43,7 @@ try {
         [$name, $email, $hash, $role]
     );
     http_response_code(201);
-    echo json_encode(['message' => 'Account created. Login will be available in the next stage.']);
+    echo json_encode(['message' => 'Account created. You can now log in.']);
 } catch (Throwable $error) {
     if ($error instanceof mysqli_sql_exception && $error->getCode() === 1062) {
         http_response_code(409);

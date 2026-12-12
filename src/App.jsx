@@ -11,6 +11,7 @@ export default function App() {
   const [countries, setCountries] = useState(null);
   const [dishes, setDishes] = useState(null);
   const [error, setError] = useState('');
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,6 +42,7 @@ export default function App() {
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
           </Nav>
+          {user && <Navbar.Text>Logged in as {user.name}</Navbar.Text>}
         </Container>
       </Navbar>
 
@@ -51,7 +53,7 @@ export default function App() {
           <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
           <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} />} />
-          <Route path="/account" element={<AccountPage />} />
+          <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         )}

@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 5 of the 25-step schedule — account registration
+## Current stage: Step 6 of the 25-step schedule — login and sessions
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Registration saves new accounts with hashed passwords. Login is still a preview; sessions and authentication come next. Maps, restaurant management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Registration saves new accounts with hashed passwords. Login verifies passwords, creates a PHP session and displays the signed-in user in React. Restoring that state after a full refresh and logout come next. Maps, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -270,5 +270,34 @@ Suggested commit message:
 Connect registration to PHP and store hashed passwords
 ```
 
-No commits or pushes were made automatically. Step 5 is complete; 20 steps remain.
-Next: login with password verification and PHP sessions.
+### Step 6 of the 25-step schedule: login and PHP sessions
+
+- Add backend/login.php: validate email/password, query the user and verify the stored hash with password_verify.
+- Return a generic 401 for an unknown email or incorrect password, and never return the password hash.
+- Add backend/session-start.php: configure a separate starter session cookie and private session storage outside the backend web root.
+- Regenerate the session ID on successful login and store only userId in the session.
+- AccountPage submits to login.php or register.php depending on the selected form.
+- App holds the logged-in user; AccountPage calls onLogin and shows a welcome screen.
+- Send an X-TasteJourney header with the form request and require it on login.
+
+No database schema changes were needed. PHP keeps the session between requests,
+but React does not restore user state after refreshing yet. Logout is also reserved
+for Step 7. Do not treat React state or hidden links as server-side authorization.
+
+Checked: PHP syntax, production build, valid login, wrong password and unknown email
+(401), missing password (400), GET rejection (405), header rejection (403), session ID
+regeneration, stored userId, and absence of password hashes in responses. Browser
+checks confirmed the error message and successful welcome/header update. The test
+account was removed afterward.
+
+Read backend/login.php, backend/session-start.php, src/pages/AccountPage.jsx and the
+user state/AccountPage props in src/App.jsx.
+
+Suggested commit message:
+
+```text
+Add password verification and PHP session login
+```
+
+No commits or pushes were made automatically. Step 6 is complete; 19 steps remain.
+Next: restore login after refreshing and add logout.
