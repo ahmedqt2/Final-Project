@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Route, Routes } from 'react-router';
-import { Alert, Container, Nav, Navbar } from 'react-bootstrap';
+import { Link, NavLink, Route, Routes, useNavigate } from 'react-router';
+import { Alert, Button, Container, Nav, Navbar } from 'react-bootstrap';
 import HomePage from './pages/HomePage.jsx';
 import CountryPage from './pages/CountryPage.jsx';
 import DishPage from './pages/DishPage.jsx';
@@ -8,10 +8,14 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 
 export default function App() {
+  const navigate = useNavigate();
   const [countries, setCountries] = useState(null);
   const [dishes, setDishes] = useState(null);
   const [error, setError] = useState('');
   const [user, setUser] = useState(null);
+  const [sessionLoading, setSessionLoading] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -25,6 +29,11 @@ export default function App() {
         const dishData = await dishResponse.json();
         if (!dishResponse.ok) throw new Error(dishData.error || 'Could not load dishes.');
         setDishes(dishData);
+        const sessionResponse = await fetch('/api/session.php', { signal: controller.signal });
+        const sessionData = await sessionResponse.json();
+        if (!sessionResponse.ok) throw new Error(sessionData.error || 'Could not check your session.');
+        setUser(sessionData.user);
+        setSessionLoading(false);
       } catch (error) {
         if (!controller.signal.aborted) setError(error.message);
       }
@@ -32,6 +41,25 @@ export default function App() {
     loadData();
     return () => controller.abort();
   }, []);
+
+  async function logout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    setLogoutError('');
+    try {
+      const response = await fetch('/api/logout.php', {
+        method: 'POST',
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not log out.');
+      setUser(null);
+      navigate('/account');
+    } catch (error) {
+      setLogoutError(error.message);
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   return (
     <>
@@ -42,13 +70,19 @@ export default function App() {
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
           </Nav>
-          {user && <Navbar.Text>Logged in as {user.name}</Navbar.Text>}
+          {user && <div className="d-flex align-items-center gap-2">
+            <Navbar.Text>Logged in as {user.name}</Navbar.Text>
+            <Button variant="outline-secondary" size="sm" onClick={logout} disabled={loggingOut}>
+              {loggingOut ? 'Logging out...' : 'Log out'}
+            </Button>
+          </div>}
         </Container>
       </Navbar>
 
       <Container as="main" className="py-5">
+        {logoutError && <Alert variant="danger">{logoutError}</Alert>}
         {error ? <Alert variant="danger">{error} Check that PHP and MySQL are running.</Alert>
-          : countries === null || dishes === null ? <p role="status">Loading countries and dishes...</p> : (
+          : countries === null || dishes === null || sessionLoading ? <p role="status">Loading TasteJourney...</p> : (
         <Routes>
           <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />

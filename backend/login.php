@@ -6,12 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['error' => 'Use POST to log in.']);
     exit;
 }
-// React sends this header; cross-site HTML forms cannot add it.
-if (($_SERVER['HTTP_X_TASTEJOURNEY'] ?? '') !== '1') {
-    http_response_code(403);
-    echo json_encode(['error' => 'Use the TasteJourney login form.']);
-    exit;
-}
 foreach (['email', 'password'] as $field) {
     if (!isset($_POST[$field]) || !is_string($_POST[$field])) {
         http_response_code(400);

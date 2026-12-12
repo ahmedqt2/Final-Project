@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap';
 
-export default function AccountPage() {
+export default function AccountPage({ user, onLogin }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const registering = searchParams.get('mode') === 'register';
   const [message, setMessage] = useState('');
@@ -20,27 +20,32 @@ export default function AccountPage() {
     if (busy) return;
     setMessage('');
     setError('');
-    if (!registering) {
-      setMessage('Login will be available in the next stage.');
-      return;
-    }
     const form = event.currentTarget;
     setBusy(true);
     try {
-      const response = await fetch('/api/register.php', {
+      const response = await fetch(registering ? '/api/register.php' : '/api/login.php', {
         method: 'POST',
         body: new FormData(form),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Registration failed.');
+      if (!response.ok) throw new Error(data.error || 'The request failed.');
       form.reset();
-      setMessage(data.message);
+      if (registering) setMessage(data.message);
+      else onLogin(data.user);
     } catch (error) {
       setError(error.message);
     } finally {
       setBusy(false);
     }
   }
+
+  if (user) return (
+    <Alert variant="success">
+      <h1 className="h4">Welcome, {user.name}.</h1>
+      <p>You are logged in as a {user.role}.</p>
+      <Link to="/">Browse countries</Link>
+    </Alert>
+  );
 
   return (
     <Row className="justify-content-center">
@@ -49,7 +54,6 @@ export default function AccountPage() {
           <Card.Body>
             <h1 className="h3">{registering ? 'Create an account' : 'Log in'}</h1>
             <p>{registering ? 'Save your food discoveries or list your restaurant.' : 'Welcome back to TasteJourney.'}</p>
-            {!registering && <p className="small text-body-secondary">Login is not available yet. You can create an account now.</p>}
             {message && <Alert variant="info" role="status">{message}</Alert>}
             {error && <Alert variant="danger">{error}</Alert>}
 
@@ -80,7 +84,7 @@ export default function AccountPage() {
                   </Form.Select>
                 </Form.Group>
               )}
-              <Button type="submit" disabled={busy}>{busy ? 'Creating account...' : registering ? 'Register' : 'Log in'}</Button>
+              <Button type="submit" disabled={busy}>{busy ? 'Please wait...' : registering ? 'Register' : 'Log in'}</Button>
             </Form>
 
             <p className="mt-3 mb-0">
