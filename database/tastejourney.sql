@@ -1,0 +1,33 @@
+-- Starter database only. This does not change tastejourney_main.
+CREATE DATABASE IF NOT EXISTS tastejourney_starter
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tastejourney_starter;
+
+CREATE TABLE IF NOT EXISTS countries (
+  id VARCHAR(50) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS dishes (
+  id VARCHAR(50) PRIMARY KEY,
+  countryId VARCHAR(50) NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  FOREIGN KEY (countryId) REFERENCES countries(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Reimporting skips existing IDs and preserves edits to existing records.
+INSERT INTO countries (id, name) VALUES
+  ('italy', 'Italy'), ('tunisia', 'Tunisia'), ('turkey', 'Turkey'),
+  ('france', 'France'), ('mexico', 'Mexico'), ('syria', 'Syria'), ('japan', 'Japan')
+ON DUPLICATE KEY UPDATE id = VALUES(id);
+
+INSERT INTO dishes (id, countryId, name, description) VALUES
+  ('italy-1', 'italy', 'Neapolitan Pizza', 'A pizza from Naples with a soft crust, tomato, mozzarella and basil.'),
+  ('tunisia-1', 'tunisia', 'Couscous', 'Steamed couscous served with vegetables and a flavorful sauce.'),
+  ('turkey-1', 'turkey', 'Doner Kebab', 'Thin slices of meat from a rotating spit, served in bread or on a plate.'),
+  ('france-1', 'france', 'Croissant', 'A buttery, flaky pastry often enjoyed at breakfast.'),
+  ('mexico-1', 'mexico', 'Tacos al Pastor', 'Small tortillas with spit-roasted pork, pineapple, onion and coriander.'),
+  ('syria-1', 'syria', 'Kibbeh', 'Bulgur and finely ground meat, prepared in several different ways.'),
+  ('japan-1', 'japan', 'Sushi', 'Seasoned rice served with carefully prepared fish or vegetable toppings.')
+ON DUPLICATE KEY UPDATE id = VALUES(id);

@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: country selection
+## Current stage: countries endpoint
 
 The project currently contains:
 
@@ -13,10 +13,13 @@ The project currently contains:
 - A simple homepage with the project name and introduction.
 - Seven country buttons that display a traditional dish when clicked.
 - React state to remember the selected country and highlight its button.
-- A separate PHP entry file that displays a welcome message.
-- A place for the future database scripts.
+- Separate home, country and dish pages using React Router.
+- Back links and a not-found page for unknown addresses.
+- A separate starter MySQL database with country and dish tables.
+- A basic mysqli connection and a PHP connection check.
+- A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React and PHP are not connected yet. Country and dish examples currently come from src/data/countries.js. Separate pages, database integration, maps, accounts, restaurant management, favorites and ratings will be added in later stages.
+React and PHP are not connected yet. Country and dish examples currently come from src/data/countries.js and src/data/dishes.js. Loading database rows into React, maps, accounts, restaurant management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -43,17 +46,21 @@ On Ahmed's computer, PHP can also be started with:
 & 'D:/xampp/php/php.exe' -S 127.0.0.1:8001 -t backend
 ```
 
-Open http://127.0.0.1:8001/ to see the PHP message. This does not need MySQL yet.
+First import database/tastejourney.sql using phpMyAdmin, copy backend/config.example.php to backend/config.php, and check the local MySQL settings. Start MySQL, then open http://127.0.0.1:8001/ to see the connection check. Do not commit backend/config.php.
 
 ## Files to understand first
 
 ```text
 index.html          The HTML container for React
 src/main.jsx        Starts React and loads Bootstrap
-src/App.jsx         Displays the first page
-src/data/countries.js  Country and dish examples for the selection buttons
-backend/index.php   Displays the PHP welcome message
-database/README.md  Notes for the future database stage
+src/App.jsx         Defines the navbar and page routes
+src/pages/          Home, country, dish and not-found components
+src/data/countries.js  Country examples
+src/data/dishes.js   Dish examples linked to countries by countryId
+backend/index.php   Checks the database connection
+backend/db.php      Opens the mysqli connection
+backend/config.example.php  Example local settings
+database/tastejourney.sql   Creates and seeds the starter database
 package.json        Dependencies and run commands
 vite.config.js      React development server settings
 ```
@@ -62,8 +69,8 @@ vite.config.js      React development server settings
 
 - [x] Set up React, Bootstrap and a PHP entry file.
 - [x] Add country buttons and practise React state.
-- [ ] Add separate country and dish pages with React Router.
-- [ ] Create database tables and a basic mysqli connection.
+- [x] Add separate country and dish pages with React Router.
+- [x] Create database tables and a basic mysqli connection.
 - [ ] Read countries and dishes through PHP and display them in React.
 - [ ] Add map selection using Leaflet.
 - [ ] Add registration, login and PHP sessions.
@@ -94,7 +101,7 @@ Try it: open the homepage, select Italy and check for Neapolitan Pizza. Then sel
 
 Checked: the production build passes. Browser checks confirmed the Italy and Japan cards, the selected button state, and the empty selection after a refresh.
 
-Suggested next commit message:
+Suggested step 2 commit message:
 
 ```text
 Add country selection buttons and dish preview with React state
@@ -107,3 +114,72 @@ For GitHub, use the contents of this starter folder as the repository root. Do n
 ```powershell
 npm.cmd run build
 ```
+
+
+### Step 3: separate pages with React Router
+
+Changes:
+
+- Add React Router as a dependency and wrap App in BrowserRouter.
+- Move the country selection into src/pages/HomePage.jsx.
+- Put country and dish examples in separate data arrays. Each dish has a countryId linking it to a country.
+- Use Link for navigation and useParams to read countryId or dishId from a URL.
+- Add CountryPage.jsx, DishPage.jsx and NotFoundPage.jsx.
+
+Routes:
+
+| URL | What it shows |
+| --- | --- |
+| / | Homepage and country selection |
+| /countries/italy | Italy and its dish list |
+| /dishes/italy-1 | Neapolitan Pizza details |
+| Any unknown address | A not-found message and homepage link |
+
+Run npm.cmd install after pulling this step because it adds a dependency. Then run npm.cmd run dev.
+
+Try it: choose Italy, click Explore Italy, and open View dish. Use the back links and the browser Back/Forward buttons. Refresh a dish URL to check that it still loads. Try /countries/unknown, /dishes/unknown and /unknown to check the not-found messages.
+
+Checked: the production build passes. Browser checks confirmed the Italy country/dish flow, dish-page refresh, browser Back/Forward, and all three not-found cases.
+
+Suggested commit message:
+
+```text
+Add country and dish pages with React Router navigation
+```
+
+### Step 4: database tables and a PHP connection
+
+Changes:
+
+- Add a separate `tastejourney_starter` database, preserving the main project's database.
+- Create countries and dishes with a foreign key and insert seven examples of each.
+- Add a local configuration example and ignore the real `backend/config.php` file.
+- Add `backend/db.php` using mysqli and UTF-8, and check the connection in `backend/index.php`.
+
+Checked: PHP syntax, a successful database connection, seven countries, seven dishes,
+and seven valid country/dish relationships. The SQL was imported locally.
+
+Suggested commit message when you have reviewed this stage:
+
+```text
+Add starter database schema and mysqli connection
+```
+
+### Step 5: read countries through PHP
+
+Add `backend/countries.php` to return country IDs and names from MySQL as JSON.
+It accepts GET, rejects other methods with 405, and reports server failures with 500.
+
+Try it: start the PHP server and open http://127.0.0.1:8001/countries.php.
+
+Checked: PHP syntax, GET status 200, JSON content type, seven countries including Italy,
+and POST status 405 with `Allow: GET`.
+
+Suggested commit message:
+
+```text
+Add PHP endpoint to return countries from MySQL
+```
+
+No commits were made automatically. The next step is fetching countries from React.
+React still uses the local example arrays.
