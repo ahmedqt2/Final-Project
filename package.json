@@ -10,6 +10,7 @@
     "dev:php": "php -S 127.0.0.1:8001 -t backend"
   },
   "dependencies": {
+    "@smastrom/react-rating": "^1.5.0",
     "bootstrap": "5.3.9",
     "react": "19.3.1",
     "react-bootstrap": "2.10.10",

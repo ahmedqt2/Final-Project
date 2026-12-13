@@ -13,6 +13,10 @@ Step 10 adds offerings: a restaurant/dish relationship with price and optional
 photo URL. A unique restaurant/dish key prevents duplicate entries. Reimport the
 SQL file to add the table while preserving existing records.
 
+Step 14 adds dish_ratings: one 1–5 star rating per user and dish. This does not
+require a restaurant or offering. Reimport the SQL file to add this table while
+preserving existing records.
+
 Copy `backend/config.example.php` to `backend/config.php` and enter your local
 MySQL settings. The real config file is ignored by Git. Start MySQL and run the
 PHP server on port 8001. Opening it should show a successful connection message.

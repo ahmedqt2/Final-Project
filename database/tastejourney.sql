@@ -48,6 +48,15 @@ CREATE TABLE IF NOT EXISTS offerings (
   FOREIGN KEY (dishId) REFERENCES dishes(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS dish_ratings (
+  userId INT UNSIGNED NOT NULL,
+  dishId VARCHAR(50) NOT NULL,
+  stars TINYINT NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  PRIMARY KEY (userId, dishId),
+  FOREIGN KEY (userId) REFERENCES users(id),
+  FOREIGN KEY (dishId) REFERENCES dishes(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Reimporting skips existing IDs and preserves edits to existing records.
 INSERT INTO countries (id, name) VALUES
   ('italy', 'Italy'), ('tunisia', 'Tunisia'), ('turkey', 'Turkey'),

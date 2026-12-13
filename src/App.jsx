@@ -90,7 +90,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
-          <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} />} />
+          <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} user={user} />} />
           <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
           <Route path="/manage" element={<ManagePage user={user} countries={countries} dishes={dishes} />} />
           <Route path="/admin" element={<AdminPage user={user} />} />

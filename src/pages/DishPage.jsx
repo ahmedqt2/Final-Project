@@ -2,8 +2,9 @@ import { Link, useParams } from 'react-router';
 import { Card } from 'react-bootstrap';
 import NotFoundPage from './NotFoundPage.jsx';
 import DishRestaurants from '../DishRestaurants.jsx';
+import DishRating from '../DishRating.jsx';
 
-export default function DishPage({ countries, dishes }) {
+export default function DishPage({ countries, dishes, user }) {
   const { dishId } = useParams();
   const dish = dishes.find((item) => item.id === dishId);
   if (!dish) return <NotFoundPage title="Dish not found" />;
@@ -21,6 +22,7 @@ export default function DishPage({ countries, dishes }) {
           <Card.Text>{dish.description}</Card.Text>
         </Card.Body>
       </Card>
+      <DishRating key={dish.id} dishId={dish.id} user={user} />
       <DishRestaurants key={dish.id} dish={dish} country={country} />
     </>
   );

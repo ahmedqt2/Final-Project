@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 13 of the 25-step schedule — city filtering and sorting
+## Current stage: Step 14 of the 25-step schedule — dish ratings
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners submit restaurants and add their dishes, prices and optional dish photo URLs. Admins review submissions. Dish pages now list approved restaurants serving that dish, including prices, photos and Google Maps links. Filters, ratings, favorites and the world map come later.
+React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners submit restaurants and add their dishes, prices and optional dish photo URLs. Admins review submissions. Dish pages list approved restaurants with city filtering and price sorting. Travelers can rate dishes independently of restaurants. Restaurant ratings, favorites and the world map come later.
 
 ## Start React
 
@@ -501,3 +501,30 @@ Add city filtering and price sorting for restaurant listings
 
 No commits or pushes were made automatically. Step 13 is complete; 12 steps remain.
 Next: ratings for dishes themselves.
+
+### Step 14 of the 25-step schedule: dish ratings
+
+- Travelers can give each dish 1–5 stars without choosing a restaurant.
+- One rating per traveler and dish; selecting stars again updates that rating.
+- Show the average, vote count and the signed-in traveler's own rating.
+- Use @smastrom/react-rating for the star controls, with its supplied CSS.
+- PHP validates the session, traveler role, dish and star value before saving.
+
+Read src/DishRating.jsx, backend/dish-ratings.php and the dish_ratings table in
+database/tastejourney.sql. App.jsx passes user to DishPage, which renders DishRating.
+Run npm.cmd install after copying these changes. Reimport the SQL file to add
+dish_ratings while preserving existing records. Restart Vite if dependency caching
+causes a blank page after installation: npm.cmd run dev -- --force.
+
+Checked: production build, PHP syntax, browser star controls, independent ratings,
+updating votes without duplicates, averages, persistence, private personal ratings,
+traveler-only authorization and invalid input/method responses. Temporary test
+accounts, dishes and ratings were removed afterward.
+
+Suggested commit message:
+
+```text
+Add traveler ratings for dishes
+```
+
+No commits or pushes were made automatically. Step 14 is complete; 11 steps remain.
