@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 12 of the 25-step schedule — approved restaurant listings
+## Current stage: Step 13 of the 25-step schedule — city filtering and sorting
 
 The project currently contains:
 
@@ -477,3 +477,27 @@ Show approved restaurants on dish detail pages
 
 No commits or pushes were made automatically. After Step 12, 13 steps remain.
 Next: city filtering and restaurant sorting.
+
+### Step 13 of the 25-step schedule: city filtering and sorting
+
+- Add a city dropdown to the dish's restaurant section, including All cities.
+- Build unique city options from the approved listings already loaded.
+- Sort by restaurant name, lowest price or highest price.
+- Filter and sort a derived array in React, leaving the fetched listings unchanged.
+- No extra PHP requests when switching city or order, and no backend/schema changes.
+- Use React Bootstrap controls; no packages or custom CSS added.
+
+Read src/DishRestaurants.jsx. Rating sorting will be added after ratings exist.
+
+Checked: production build and browser checks using three temporary listings in Rome
+and Naples. Verified name order, ascending/descending numeric prices, Rome-only results,
+combined filtering/sorting and restoring All cities. Test records were removed afterward.
+
+Suggested commit message:
+
+```text
+Add city filtering and price sorting for restaurant listings
+```
+
+No commits or pushes were made automatically. Step 13 is complete; 12 steps remain.
+Next: ratings for dishes themselves.
