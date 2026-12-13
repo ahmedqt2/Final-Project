@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 8 of the 25-step schedule — restaurant submission form
+## Current stage: Step 9 of the 25-step schedule — save pending restaurants
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Registration, login, session restoration and logout work. Owners can preview a restaurant submission form; saving submissions comes next. Maps, restaurant dish management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Registration, login, session restoration and logout work. Owners can save one restaurant submission with pending status and see it again after refreshing. Administrator approval, restaurant dish management, maps, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -350,5 +350,32 @@ Suggested commit message:
 Add owner restaurant submission form
 ```
 
-No commits or pushes were made automatically. Step 8 is complete; 17 steps remain.
-Next: save owner restaurant submissions as pending in MySQL.
+### Step 9 of the 25-step schedule: save pending restaurants
+
+- Add a restaurants table with owner/country foreign keys and one restaurant per owner.
+- Add backend/restaurants.php: GET returns the current owner's submission, POST saves a pending submission.
+- Check the current session and database role on the server; guests receive 401 and other roles 403.
+- Validate required fields, country existence and supported Google Maps URLs in PHP.
+- Use SQL placeholders. Owner ID and pending status come from the server, never the form.
+- ManagePage loads an existing submission, posts FormData, prevents repeated clicks while saving and shows the saved status.
+- Reimport database/tastejourney.sql on another machine to add the new table; existing records are preserved.
+
+Administrator approval is not implemented yet. Submitted restaurants are not added
+to traveler pages in this step. No new libraries or custom CSS were added.
+
+Checked: PHP syntax, production build, 401/403 authorization, invalid country/name/URL
+rejection, pending status despite a submitted approved value, persistence, duplicate
+409 responses and owner-isolated reads. Browser checks confirmed the updated owner
+form. The temporary restaurant and three test accounts were removed afterward.
+
+Read backend/restaurants.php, src/pages/ManagePage.jsx and the restaurants table in
+database/tastejourney.sql. App.jsx and AccountPage.jsx needed no changes.
+
+Suggested commit message:
+
+```text
+Save owner restaurant submissions as pending in MySQL
+```
+
+No commits or pushes were made automatically. Step 9 is complete; 16 steps remain.
+Next: let owners add dishes and prices to their restaurant.

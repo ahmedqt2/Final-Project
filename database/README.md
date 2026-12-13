@@ -6,6 +6,9 @@ It adds the same seven countries and seven dishes used by the React examples.
 It also creates a users table for registered accounts. Reimport the SQL file after
 updating to Step 5 to add that table; existing records are preserved. No sample
 accounts are inserted, and backend/register.php hashes new passwords.
+Step 9 adds restaurants linked to users and countries, with one restaurant per owner
+and pending status by default. Reimport the SQL file to add this table without
+removing existing records.
 
 Copy `backend/config.example.php` to `backend/config.php` and enter your local
 MySQL settings. The real config file is ignored by Git. Start MySQL and run the

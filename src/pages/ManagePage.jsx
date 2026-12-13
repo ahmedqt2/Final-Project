@@ -1,14 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap';
+import { Alert, Badge, Button, Card, Col, Form, Row } from 'react-bootstrap';
 
 export default function ManagePage({ user, countries }) {
-  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [restaurant, setRestaurant] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
 
-  function handleSubmit(event) {
+  useEffect(() => {
+    if (user?.role !== 'owner') return;
+    const controller = new AbortController();
+    async function loadRestaurant() {
+      try {
+        const response = await fetch('/api/restaurants.php', { signal: controller.signal });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load your restaurant.');
+        setRestaurant(data.restaurant);
+      } catch (error) {
+        if (!controller.signal.aborted) setError(error.message);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    loadRestaurant();
+    return () => controller.abort();
+  }, [user?.id, user?.role]);
+
+  async function handleSubmit(event) {
     event.preventDefault();
-    setMessage('');
+    if (busy) return;
     setError('');
     const fields = new FormData(event.currentTarget);
     const mapsUrl = new URL(fields.get('mapsUrl'));
@@ -19,11 +40,33 @@ export default function ManagePage({ user, countries }) {
       setError('Enter a Google Maps link from google.com/maps or maps.app.goo.gl.');
       return;
     }
-    setMessage('Form checked. Restaurant submissions are not saved yet.');
+    setBusy(true);
+    try {
+      const response = await fetch('/api/restaurants.php', { method: 'POST', body: fields });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not save your restaurant.');
+      setRestaurant(data.restaurant);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (!user) return <Alert variant="info">Please <Link to="/account">log in</Link> as a restaurant owner.</Alert>;
   if (user.role !== 'owner') return <Alert variant="info">Restaurant submissions are for restaurant owners.</Alert>;
+  if (loading) return <p role="status">Loading your restaurant...</p>;
+  if (restaurant) return (
+    <Card>
+      <Card.Body>
+        <h1 className="h3">{restaurant.name}</h1>
+        <p>{restaurant.city} — {restaurant.address}</p>
+        <p>Status: <Badge bg="secondary">{restaurant.status}</Badge></p>
+        {restaurant.status === 'pending' && <p>Your submission is saved and awaiting administrator approval.</p>}
+        <a href={restaurant.mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
+      </Card.Body>
+    </Card>
+  );
 
   return (
     <Row className="justify-content-center">
@@ -32,8 +75,7 @@ export default function ManagePage({ user, countries }) {
           <Card.Body>
             <h1 className="h3">List your restaurant</h1>
             <p>Help travelers find your restaurant and its local dishes.</p>
-            <p className="small text-body-secondary">Form preview. Submissions cannot be saved yet.</p>
-            {message && <Alert variant="info" role="status">{message}</Alert>}
+            <p className="small text-body-secondary">Submissions are reviewed before appearing to travelers.</p>
             {error && <Alert variant="danger">{error}</Alert>}
             <Form onSubmit={handleSubmit}>
               <Form.Group controlId="restaurant-name" className="mb-3">
@@ -60,7 +102,7 @@ export default function ManagePage({ user, countries }) {
                 <Form.Control type="url" name="mapsUrl" required maxLength={2000} placeholder="https://www.google.com/maps/..." />
                 <Form.Text>Open your restaurant in Google Maps and copy its share link.</Form.Text>
               </Form.Group>
-              <Button type="submit">Check restaurant details</Button>
+              <Button type="submit" disabled={busy}>{busy ? 'Saving...' : 'Submit restaurant'}</Button>
             </Form>
           </Card.Body>
         </Card>

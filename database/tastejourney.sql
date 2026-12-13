@@ -24,6 +24,19 @@ CREATE TABLE IF NOT EXISTS dishes (
   FOREIGN KEY (countryId) REFERENCES countries(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS restaurants (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ownerId INT UNSIGNED NOT NULL UNIQUE,
+  countryId VARCHAR(50) NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  city VARCHAR(100) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  mapsUrl VARCHAR(2000) NOT NULL,
+  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  FOREIGN KEY (ownerId) REFERENCES users(id),
+  FOREIGN KEY (countryId) REFERENCES countries(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Reimporting skips existing IDs and preserves edits to existing records.
 INSERT INTO countries (id, name) VALUES
   ('italy', 'Italy'), ('tunisia', 'Tunisia'), ('turkey', 'Turkey'),
