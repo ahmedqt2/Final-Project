@@ -6,6 +6,7 @@ import CountryPage from './pages/CountryPage.jsx';
 import DishPage from './pages/DishPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
+import ManagePage from './pages/ManagePage.jsx';
 
 export default function App() {
   const navigate = useNavigate();
@@ -69,6 +70,7 @@ export default function App() {
           <Nav>
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
+            {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage">My restaurant</Nav.Link>}
           </Nav>
           {user && <div className="d-flex align-items-center gap-2">
             <Navbar.Text>Logged in as {user.name}</Navbar.Text>
@@ -88,6 +90,7 @@ export default function App() {
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
           <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} />} />
           <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
+          <Route path="/manage" element={<ManagePage user={user} countries={countries} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         )}

@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 7 of the 25-step schedule — session restoration and logout
+## Current stage: Step 8 of the 25-step schedule — restaurant submission form
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Registration saves new accounts with hashed passwords. Login creates a PHP session, React restores the account after refresh, and logout ends the current session. Maps, restaurant management, favorites and ratings will be added in later stages.
+React now loads both countries and dishes from PHP and MySQL. Registration, login, session restoration and logout work. Owners can preview a restaurant submission form; saving submissions comes next. Maps, restaurant dish management, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -325,5 +325,30 @@ Suggested commit message:
 Restore login after refresh and add session logout
 ```
 
-No commits or pushes were made automatically. Step 7 is complete; 18 steps remain.
-Next: the restaurant submission form.
+### Step 8 of the 25-step schedule: restaurant submission form
+
+- Add src/pages/ManagePage.jsx at /manage using React Bootstrap controls.
+- Show a My restaurant link to owners and a link on the owner welcome screen.
+- Ask for restaurant name, country, city, street address and a Google Maps link.
+- Load country options from the shared countries prop; use native required/length/URL validation.
+- Check the Google Maps URL with the browser's URL class, accepting HTTPS google.com/maps and maps.app.goo.gl links.
+- Show a preview notice after valid submission; nothing is saved or sent to PHP yet.
+- Guests see a login link; other roles see an owner-only message. Server-side ownership checks will be added when saving is implemented.
+
+No schema or backend changes were needed. No new libraries or custom CSS were added.
+
+Checked: production build, guest login prompt, owner login/navigation, country options,
+required-field validation, rejection of a non-Google URL and the valid-form preview.
+The temporary test owner was logged out and removed afterward.
+
+Read src/pages/ManagePage.jsx, its route/owner navigation link in src/App.jsx, and
+the owner link in src/pages/AccountPage.jsx.
+
+Suggested commit message:
+
+```text
+Add owner restaurant submission form
+```
+
+No commits or pushes were made automatically. Step 8 is complete; 17 steps remain.
+Next: save owner restaurant submissions as pending in MySQL.
