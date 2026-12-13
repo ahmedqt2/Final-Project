@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 11 of the 25-step schedule — administrator review
+## Current stage: Step 12 of the 25-step schedule — approved restaurant listings
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners can submit one pending restaurant and add its dishes, prices and optional dish photo URLs. The admin page reviews and approves or rejects restaurants. Traveler restaurant listings, maps, favorites and ratings will be added in later stages.
+React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners submit restaurants and add their dishes, prices and optional dish photo URLs. Admins review submissions. Dish pages now list approved restaurants serving that dish, including prices, photos and Google Maps links. Filters, ratings, favorites and the world map come later.
 
 ## Start React
 
@@ -442,3 +442,38 @@ Add administrator restaurant review and approval
 
 No commits or pushes were made automatically. Step 11 is implemented; authenticated
 workflow verification is pending. After this step, 14 steps remain.
+
+### Step 12 of the 25-step schedule: approved restaurants on dish pages
+
+- Add backend/dish-restaurants.php, a public GET endpoint for a selected dish.
+- Join offerings and restaurants, returning only approved restaurants serving that dish.
+- Return dish prices/photos and restaurant names, cities, addresses and Google Maps links; omit account data.
+- Add src/DishRestaurants.jsx below the dish details, with loading/error/empty states.
+- Show the country's currency and allow visitors to open the restaurant's Maps link.
+- No schema changes, new packages or custom CSS.
+
+Read backend/dish-restaurants.php, src/DishRestaurants.jsx and its component call in
+src/pages/DishPage.jsx. This stage does not change App.jsx.
+
+To verify public listing visibility, run with MySQL and the starter PHP server running:
+
+```powershell
+& 'D:/xampp/php/php.exe' tests/dish-restaurants.php
+```
+
+The test creates temporary owner/restaurant/dish-offering fixtures, checks approved-only
+visibility and dish filtering, and removes those exact records in a finally block.
+It does not create administrators or change existing restaurant approvals.
+
+Checked: PHP syntax, production build, approved-only public results, dish filtering,
+numeric price values, omission of private account fields, and 400/404/405 responses.
+Browser checks confirmed the dish page section and its no-approved-restaurants message.
+
+Suggested commit message:
+
+```text
+Show approved restaurants on dish detail pages
+```
+
+No commits or pushes were made automatically. After Step 12, 13 steps remain.
+Next: city filtering and restaurant sorting.

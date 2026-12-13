@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { Card } from 'react-bootstrap';
 import NotFoundPage from './NotFoundPage.jsx';
+import DishRestaurants from '../DishRestaurants.jsx';
 
 export default function DishPage({ countries, dishes }) {
   const { dishId } = useParams();
@@ -20,6 +21,7 @@ export default function DishPage({ countries, dishes }) {
           <Card.Text>{dish.description}</Card.Text>
         </Card.Body>
       </Card>
+      <DishRestaurants key={dish.id} dish={dish} country={country} />
     </>
   );
 }
