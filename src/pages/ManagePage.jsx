@@ -65,6 +65,8 @@ export default function ManagePage({ user, countries, dishes }) {
         <p>{restaurant.city} — {restaurant.address}</p>
         <p>Status: <Badge bg="secondary">{restaurant.status}</Badge></p>
         {restaurant.status === 'pending' && <p>Your submission is saved and awaiting administrator approval.</p>}
+        {restaurant.status === 'approved' && <p>Your restaurant has been approved.</p>}
+        {restaurant.status === 'rejected' && <p>Your restaurant submission was rejected.</p>}
         <a href={restaurant.mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
       </Card.Body>
     </Card>

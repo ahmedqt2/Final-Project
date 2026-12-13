@@ -45,6 +45,7 @@ export default function AccountPage({ user, onLogin }) {
       <p>You are logged in as a {user.role}.</p>
       <Link to="/">Browse countries</Link>
       {user.role === 'owner' && <p className="mt-2 mb-0"><Link to="/manage">List your restaurant</Link></p>}
+      {user.role === 'admin' && <p className="mt-2 mb-0"><Link to="/admin">Review restaurants</Link></p>}
     </Alert>
   );
 

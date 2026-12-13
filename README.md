@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 10 of the 25-step schedule — restaurant dishes and prices
+## Current stage: Step 11 of the 25-step schedule — administrator review
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners can submit one pending restaurant and add its dishes, prices and optional dish photo URLs. Administrator approval, traveler restaurant listings, maps, favorites and ratings will be added in later stages.
+React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners can submit one pending restaurant and add its dishes, prices and optional dish photo URLs. The admin page reviews and approves or rejects restaurants. Traveler restaurant listings, maps, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -406,5 +406,39 @@ Suggested commit message:
 Let owners add restaurant dishes with prices and photo URLs
 ```
 
-No commits or pushes were made automatically. Step 10 is complete; 15 steps remain.
-Next: administrator review and approval of restaurant submissions.
+### Step 11 of the 25-step schedule: administrator review
+
+- Add src/pages/AdminPage.jsx at /admin, with pending submissions first and Approve/Reject buttons.
+- Show the restaurant's location, owner, status and Google Maps link for manual review.
+- Add backend/admin.php: verify the session's database role before listing or updating restaurants.
+- Validate restaurant IDs and allow only approved/rejected changes; use SQL placeholders.
+- Add an Admin navigation link and an admin welcome-screen link. Owners see their updated status on refresh.
+- Add backend/make-admin.php as a terminal-only helper for an existing registered account.
+
+No schema changes or custom CSS were needed. The public registration form still
+cannot create administrators. This stage does not yet add traveler restaurant listings.
+
+To assign your own existing account the administrator role, run from this folder:
+
+```powershell
+& 'D:/xampp/php/php.exe' backend/make-admin.php your-email@example.com
+```
+
+Replace the example email with the account you registered. Refresh or log in again,
+then open /admin. The helper cannot be used through the browser.
+
+Checked: PHP syntax, production build, guest rejection (401), method rejection (405)
+and blocking HTTP access to the terminal helper (404). Authenticated approval/rejection
+checks await permission to create and remove temporary test accounts.
+
+Read src/pages/AdminPage.jsx, backend/admin.php, backend/make-admin.php and the admin
+route/navigation changes in src/App.jsx and src/pages/AccountPage.jsx.
+
+Suggested commit message after review:
+
+```text
+Add administrator restaurant review and approval
+```
+
+No commits or pushes were made automatically. Step 11 is implemented; authenticated
+workflow verification is pending. After this step, 14 steps remain.
