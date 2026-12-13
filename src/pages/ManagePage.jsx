@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Alert, Badge, Button, Card, Col, Form, Row } from 'react-bootstrap';
+import RestaurantDishes from '../RestaurantDishes.jsx';
 
-export default function ManagePage({ user, countries }) {
+export default function ManagePage({ user, countries, dishes }) {
   const [error, setError] = useState('');
   const [restaurant, setRestaurant] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -57,6 +58,7 @@ export default function ManagePage({ user, countries }) {
   if (user.role !== 'owner') return <Alert variant="info">Restaurant submissions are for restaurant owners.</Alert>;
   if (loading) return <p role="status">Loading your restaurant...</p>;
   if (restaurant) return (
+    <>
     <Card>
       <Card.Body>
         <h1 className="h3">{restaurant.name}</h1>
@@ -66,6 +68,8 @@ export default function ManagePage({ user, countries }) {
         <a href={restaurant.mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
       </Card.Body>
     </Card>
+    <RestaurantDishes restaurant={restaurant} dishes={dishes} />
+    </>
   );
 
   return (

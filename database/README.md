@@ -9,6 +9,9 @@ accounts are inserted, and backend/register.php hashes new passwords.
 Step 9 adds restaurants linked to users and countries, with one restaurant per owner
 and pending status by default. Reimport the SQL file to add this table without
 removing existing records.
+Step 10 adds offerings: a restaurant/dish relationship with price and optional
+photo URL. A unique restaurant/dish key prevents duplicate entries. Reimport the
+SQL file to add the table while preserving existing records.
 
 Copy `backend/config.example.php` to `backend/config.php` and enter your local
 MySQL settings. The real config file is ignored by Git. Start MySQL and run the

@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 9 of the 25-step schedule — save pending restaurants
+## Current stage: Step 10 of the 25-step schedule — restaurant dishes and prices
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React now loads both countries and dishes from PHP and MySQL. Registration, login, session restoration and logout work. Owners can save one restaurant submission with pending status and see it again after refreshing. Administrator approval, restaurant dish management, maps, favorites and ratings will be added in later stages.
+React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners can submit one pending restaurant and add its dishes, prices and optional dish photo URLs. Administrator approval, traveler restaurant listings, maps, favorites and ratings will be added in later stages.
 
 ## Start React
 
@@ -377,5 +377,34 @@ Suggested commit message:
 Save owner restaurant submissions as pending in MySQL
 ```
 
-No commits or pushes were made automatically. Step 9 is complete; 16 steps remain.
-Next: let owners add dishes and prices to their restaurant.
+### Step 10 of the 25-step schedule: restaurant dishes and prices
+
+- Add offerings, linking restaurants and dishes with price and optional image URL.
+- Prevent duplicates with a unique restaurant/dish key; saving an existing dish updates its price/photo.
+- Add backend/offerings.php: read the current owner's dishes and save a selected dish.
+- Derive the restaurant from the logged-in owner. Reject guest/traveler requests, missing restaurants, dishes from another country, invalid prices and non-HTTPS image URLs.
+- Add src/RestaurantDishes.jsx with React Bootstrap fields, saved dish cards and success/error feedback.
+- Show only dishes from the restaurant's country and label prices with that country's currency.
+- Pass dishes from App to ManagePage and show RestaurantDishes below the saved restaurant.
+
+Owners can prepare their dishes while approval is pending. Traveler listings and
+approval remain later stages. Photos use URLs, not uploads; no new libraries or CSS.
+Reimport database/tastejourney.sql on another machine to add the offerings table.
+
+Checked: PHP syntax, production build, dish save/update persistence, no duplicate
+offerings, invalid prices/photos/countries, guest/traveler rejection, missing
+restaurant handling, owner isolation and ignoring a forged restaurantId. Browser
+checks confirmed that the existing management page still loads. Temporary offerings,
+restaurants and three test accounts were removed afterward.
+
+Read src/RestaurantDishes.jsx, backend/offerings.php, the new component call in
+src/pages/ManagePage.jsx, the dishes prop in src/App.jsx and the offerings SQL table.
+
+Suggested commit message:
+
+```text
+Let owners add restaurant dishes with prices and photo URLs
+```
+
+No commits or pushes were made automatically. Step 10 is complete; 15 steps remain.
+Next: administrator review and approval of restaurant submissions.
