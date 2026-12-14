@@ -4,7 +4,7 @@ A food discovery website for travelers, being rebuilt step by step as a learning
 
 **Student:** Ahmed Daghfouse - 240408915
 
-## Current stage: Step 14 of the 25-step schedule — dish ratings
+## Current stage: Step 15 of the 25-step schedule — restaurant dish ratings
 
 The project currently contains:
 
@@ -19,7 +19,7 @@ The project currently contains:
 - A basic mysqli connection and a PHP connection check.
 - A read-only PHP endpoint that returns countries from MySQL as JSON.
 
-React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners submit restaurants and add their dishes, prices and optional dish photo URLs. Admins review submissions. Dish pages list approved restaurants with city filtering and price sorting. Travelers can rate dishes independently of restaurants. Restaurant ratings, favorites and the world map come later.
+React loads countries and dishes from PHP and MySQL. Accounts and sessions work. Owners submit restaurants and add their dishes, prices and optional dish photo URLs. Admins review submissions. Dish pages list approved restaurants with city filtering and price sorting. Travelers can rate dishes independently of restaurants, and can separately rate a restaurant's version of a dish. Rating sorting, favorites and the world map come later.
 
 ## Start React
 
@@ -528,3 +528,35 @@ Add traveler ratings for dishes
 ```
 
 No commits or pushes were made automatically. Step 14 is complete; 11 steps remain.
+
+### Step 15 of the 25-step schedule: restaurant dish ratings
+
+- Add a separate rating section to each approved restaurant's dish card.
+- Travelers can save 1–5 stars, then update the same vote.
+- Show that offering's average, vote count and the traveler's own rating.
+- Keep these votes separate from general dish ratings and other restaurants.
+- Reuse the existing star-rating library; no new packages or custom CSS.
+
+Read src/OfferingRating.jsx and backend/offering-ratings.php. DishPage passes user
+to DishRestaurants, which renders OfferingRating with the offering's ID. An offering
+means one dish served by one restaurant. Reimport database/tastejourney.sql to add
+offering_ratings without removing existing records.
+
+Checked: production build, PHP syntax and integration tests for first votes,
+updates without duplicates, averages, persistence, separate restaurant results,
+personal vote privacy, invalid inputs, guest/owner restrictions and hidden
+pending/rejected restaurant offerings. Temporary test records were removed.
+
+With MySQL and the starter PHP server running, repeat the integration check:
+
+```powershell
+& 'D:/xampp/php/php.exe' tests/offering-ratings.php
+```
+
+Suggested commit message:
+
+```text
+Add traveler ratings for restaurant dishes
+```
+
+No commits or pushes were made automatically. Step 15 is complete; 10 steps remain.

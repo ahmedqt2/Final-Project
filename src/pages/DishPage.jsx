@@ -23,7 +23,7 @@ export default function DishPage({ countries, dishes, user }) {
         </Card.Body>
       </Card>
       <DishRating key={dish.id} dishId={dish.id} user={user} />
-      <DishRestaurants key={dish.id} dish={dish} country={country} />
+      <DishRestaurants key={dish.id} dish={dish} country={country} user={user} />
     </>
   );
 }
