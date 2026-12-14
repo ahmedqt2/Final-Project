@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Alert } from 'react-bootstrap';
 import { Rating } from '@smastrom/react-rating';
 
-export default function OfferingRating({ offeringId, user }) {
+export default function OfferingRating({ offeringId, user, onRatingSaved }) {
   const [rating, setRating] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -42,6 +42,7 @@ export default function OfferingRating({ offeringId, user }) {
       if (!response.ok) throw new Error(data.error || 'Could not save the rating.');
       setRating(data);
       setMessage('Your rating was saved.');
+      onRatingSaved(offeringId, data);
     } catch (error) {
       setError(error.message);
     } finally {

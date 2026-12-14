@@ -18,8 +18,22 @@ export default function DishRestaurants({ dish, country, user }) {
   visibleListings.sort((first, second) => {
     if (sort === 'lowest') return first.price - second.price;
     if (sort === 'highest') return second.price - first.price;
+    if (sort === 'rating') {
+      if (first.average === null && second.average !== null) return 1;
+      if (second.average === null && first.average !== null) return -1;
+      if (first.average !== second.average) return second.average - first.average;
+    }
     return first.restaurantName.localeCompare(second.restaurantName);
   });
+
+  function updateRating(offeringId, rating) {
+    setListings((currentListings) => currentListings.map((listing) => {
+      if (listing.id === offeringId) {
+        return { ...listing, average: rating.average, ratingCount: rating.count };
+      }
+      return listing;
+    }));
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -62,6 +76,7 @@ export default function DishRestaurants({ dish, country, user }) {
                     <option value="name">Restaurant name</option>
                     <option value="lowest">Lowest price</option>
                     <option value="highest">Highest price</option>
+                    <option value="rating">Highest rated</option>
                   </Form.Select>
                 </Form.Group>
               </Col>
@@ -78,7 +93,7 @@ export default function DishRestaurants({ dish, country, user }) {
                     <p>{listing.city} — {listing.address}</p>
                     <p>{listing.price.toFixed(2)} {currency} per dish</p>
                     <a href={listing.mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
-                    <OfferingRating offeringId={listing.id} user={user} />
+                    <OfferingRating offeringId={listing.id} user={user} onRatingSaved={updateRating} />
                   </Card.Body>
                 </Card>
               </Col>

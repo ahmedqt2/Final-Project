@@ -70,6 +70,16 @@ try {
     check($status === 200 && $data['average'] == 3 && $data['count'] === 1, 'Update duplicated vote.');
     [$status, $data] = requestRating('offering-ratings.php', 'POST', ['offeringId' => $offeringIds[0], 'stars' => 4], $cookies[1]);
     check($status === 200 && $data['average'] === 3.5 && $data['count'] === 2, 'Average incorrect.');
+    [$status, $data] = requestRating('dish-restaurants.php?dishId=italy-1');
+    check($status === 200, 'Restaurant listings failed.');
+    $ids = array_column($data['listings'], 'id');
+    $rated = $data['listings'][array_search($offeringIds[0], $ids, true)];
+    $unrated = $data['listings'][array_search($offeringIds[1], $ids, true)];
+    check($rated['average'] === 3.5 && $rated['ratingCount'] === 2, 'Listing summary incorrect or vote join duplicated rows.');
+    check($unrated['average'] === null && $unrated['ratingCount'] === 0, 'Unrated listing missing or incorrect.');
+    check(count(array_keys($ids, $offeringIds[0], true)) === 1, 'Rated offering duplicated in listings.');
+    check(!in_array($offeringIds[2], $ids, true), 'Pending offering leaked through rating join.');
+    check(!array_key_exists('myRating', $rated) && !array_key_exists('userId', $rated), 'Public summaries exposed personal data.');
     [$status, $data] = requestRating($path, 'GET', [], $cookies[0]);
     check($status === 200 && $data['myRating'] === 3, 'Personal vote did not persist or client userId was trusted.');
     [$status, $data] = requestRating($path);
@@ -89,7 +99,7 @@ try {
     }
     [$status] = requestRating($path, 'DELETE');
     check($status === 405, 'Unexpected method accepted.');
-    echo "Passed: updates, averages, restaurant isolation, persistence, authorization and input validation.\n";
+    echo "Passed: updates, averages, public listing summaries, restaurant isolation, persistence, authorization and input validation.\n";
 } finally {
     foreach ($cookies as &$cookie) {
         if ($cookie !== '') requestRating('logout.php', 'POST', [], $cookie);

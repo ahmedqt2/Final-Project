@@ -23,12 +23,23 @@ try {
     // This endpoint is public, so only return approved restaurant listings.
     $listings = $connection->execute_query(
         "SELECT o.id, o.price, o.image, r.id AS restaurantId, r.name AS restaurantName,
-         r.city, r.address, r.mapsUrl FROM offerings o
+         r.city, r.address, r.mapsUrl, ratings.average, COALESCE(ratings.ratingCount, 0) AS ratingCount
+         FROM offerings o
          JOIN restaurants r ON r.id = o.restaurantId
+         LEFT JOIN (
+             SELECT offeringId, AVG(stars) AS average, COUNT(*) AS ratingCount
+             FROM offering_ratings GROUP BY offeringId
+         ) ratings ON ratings.offeringId = o.id
          WHERE o.dishId = ? AND r.status = 'approved' ORDER BY r.name, o.id",
         [$dishId]
     )->fetch_all(MYSQLI_ASSOC);
-    foreach ($listings as &$listing) $listing['price'] = (float) $listing['price'];
+    foreach ($listings as &$listing) {
+        $listing['price'] = (float) $listing['price'];
+        $listing['ratingCount'] = (int) $listing['ratingCount'];
+        if ($listing['average'] !== null) {
+            $listing['average'] = (float) $listing['average'];
+        }
+    }
     echo json_encode(['listings' => $listings], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {
     http_response_code(500);
