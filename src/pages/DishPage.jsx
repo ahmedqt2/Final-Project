@@ -3,6 +3,7 @@ import { Card } from 'react-bootstrap';
 import NotFoundPage from './NotFoundPage.jsx';
 import DishRestaurants from '../DishRestaurants.jsx';
 import DishRating from '../DishRating.jsx';
+import SaveDishButton from '../SaveDishButton.jsx';
 
 export default function DishPage({ countries, dishes, user }) {
   const { dishId } = useParams();
@@ -20,6 +21,7 @@ export default function DishPage({ countries, dishes, user }) {
           <p className="text-body-secondary">{country.name}</p>
           <h1>{dish.name}</h1>
           <Card.Text>{dish.description}</Card.Text>
+          <SaveDishButton key={dish.id} dishId={dish.id} user={user} />
         </Card.Body>
       </Card>
       <DishRating key={dish.id} dishId={dish.id} user={user} />

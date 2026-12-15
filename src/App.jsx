@@ -8,6 +8,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import ManagePage from './pages/ManagePage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
+import SavedDishesPage from './pages/SavedDishesPage.jsx';
 
 export default function App() {
   const navigate = useNavigate();
@@ -71,6 +72,7 @@ export default function App() {
           <Nav>
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
+            <Nav.Link as={NavLink} to="/saved">Saved dishes</Nav.Link>
             {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage">My restaurant</Nav.Link>}
             {user?.role === 'admin' && <Nav.Link as={NavLink} to="/admin">Admin</Nav.Link>}
           </Nav>
@@ -92,6 +94,7 @@ export default function App() {
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
           <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} user={user} />} />
           <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
+          <Route path="/saved" element={<SavedDishesPage user={user} />} />
           <Route path="/manage" element={<ManagePage user={user} countries={countries} dishes={dishes} />} />
           <Route path="/admin" element={<AdminPage user={user} />} />
           <Route path="*" element={<NotFoundPage />} />
