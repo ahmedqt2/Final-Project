@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, Card, Stack } from 'react-bootstrap';
+import WorldMap from '../WorldMap.jsx';
 
 export default function HomePage({ countries, dishes }) {
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -14,6 +15,7 @@ export default function HomePage({ countries, dishes }) {
       <section className="mt-4" aria-labelledby="country-heading">
         <h2 id="country-heading" className="h4">Choose a country</h2>
         {countries.length === 0 && <p>No countries have been added yet.</p>}
+        {countries.length > 0 && <WorldMap countries={countries} />}
 
         <Stack direction="horizontal" gap={2} className="flex-wrap my-3">
           {countries.map((country) => (
