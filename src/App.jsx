@@ -9,6 +9,7 @@ import AccountPage from './pages/AccountPage.jsx';
 import ManagePage from './pages/ManagePage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import SavedDishesPage from './pages/SavedDishesPage.jsx';
+import SearchPage from './pages/SearchPage.jsx';
 
 export default function App() {
   const navigate = useNavigate();
@@ -71,6 +72,7 @@ export default function App() {
           <Navbar.Brand as={Link} to="/">TasteJourney</Navbar.Brand>
           <Nav>
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
+            <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
             <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
             <Nav.Link as={NavLink} to="/saved">Saved places</Nav.Link>
             {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage">My restaurant</Nav.Link>}
@@ -91,6 +93,7 @@ export default function App() {
           : countries === null || dishes === null || sessionLoading ? <p role="status">Loading TasteJourney...</p> : (
         <Routes>
           <Route path="/" element={<HomePage countries={countries} dishes={dishes} />} />
+          <Route path="/search" element={<SearchPage countries={countries} dishes={dishes} />} />
           <Route path="/countries/:countryId" element={<CountryPage countries={countries} dishes={dishes} />} />
           <Route path="/dishes/:dishId" element={<DishPage countries={countries} dishes={dishes} user={user} />} />
           <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
