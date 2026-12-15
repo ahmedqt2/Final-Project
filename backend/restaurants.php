@@ -63,6 +63,23 @@ try {
         exit;
     }
     // Owner and status come from the server, not from submitted form fields.
+    $existing = $connection->execute_query('SELECT id, countryId FROM restaurants WHERE ownerId = ?', [$user['id']])->fetch_assoc();
+    if ($existing) {
+        if ($fields['countryId'] !== $existing['countryId']) {
+            http_response_code(400);
+            echo json_encode(['error' => 'The restaurant country cannot be changed after submission.']);
+            exit;
+        }
+        $connection->execute_query(
+            "UPDATE restaurants SET name = ?, city = ?, address = ?, mapsUrl = ?, status = 'pending' WHERE id = ? AND ownerId = ?",
+            [$fields['name'], $fields['city'], $fields['address'], $fields['mapsUrl'], $existing['id'], $user['id']]
+        );
+        $restaurant = $connection->execute_query(
+            'SELECT id, countryId, name, city, address, mapsUrl, status FROM restaurants WHERE ownerId = ?', [$user['id']]
+        )->fetch_assoc();
+        echo json_encode(['restaurant' => $restaurant], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        exit;
+    }
     $connection->execute_query(
         "INSERT INTO restaurants (ownerId, countryId, name, city, address, mapsUrl, status) VALUES (?, ?, ?, ?, ?, ?, 'pending')",
         [$user['id'], $fields['countryId'], $fields['name'], $fields['city'], $fields['address'], $fields['mapsUrl']]
