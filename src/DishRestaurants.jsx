@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Card, Col, Form, Row } from 'react-bootstrap';
 import OfferingRating from './OfferingRating.jsx';
+import SaveRestaurantButton from './SaveRestaurantButton.jsx';
 
 export default function DishRestaurants({ dish, country, user }) {
   const [listings, setListings] = useState(null);
@@ -93,6 +94,7 @@ export default function DishRestaurants({ dish, country, user }) {
                     <p>{listing.city} — {listing.address}</p>
                     <p>{listing.price.toFixed(2)} {currency} per dish</p>
                     <a href={listing.mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
+                    <SaveRestaurantButton restaurantId={listing.restaurantId} user={user} />
                     <OfferingRating offeringId={listing.id} user={user} onRatingSaved={updateRating} />
                   </Card.Body>
                 </Card>

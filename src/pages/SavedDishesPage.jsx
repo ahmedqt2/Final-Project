@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Alert, Button, Card, Col, Row } from 'react-bootstrap';
+import SavedRestaurants from '../SavedRestaurants.jsx';
 
 export default function SavedDishesPage({ user }) {
   const [dishes, setDishes] = useState(null);
@@ -45,15 +46,16 @@ export default function SavedDishesPage({ user }) {
     }
   }
 
-  if (!user) return <Alert variant="info">Please <Link to="/account">log in</Link> to see your saved dishes.</Alert>;
-  if (user.role !== 'traveler') return <Alert variant="info">Saved dishes are for travelers.</Alert>;
+  if (!user) return <Alert variant="info">Please <Link to="/account">log in</Link> to see your saved places.</Alert>;
+  if (user.role !== 'traveler') return <Alert variant="info">Saved places are for travelers.</Alert>;
   if (dishes === null) {
     if (error) return <Alert variant="danger">{error}</Alert>;
     return <p role="status">Loading saved dishes...</p>;
   }
   return (
     <>
-      <h1>Saved dishes</h1>
+      <h1>Saved places</h1>
+      <h2>Saved dishes</h2>
       {error && <Alert variant="danger">{error}</Alert>}
       {dishes.length === 0 && <p>No saved dishes yet. <Link to="/">Explore countries</Link> to find one.</p>}
       <Row xs={1} md={2} lg={3} className="g-3">
@@ -61,7 +63,7 @@ export default function SavedDishesPage({ user }) {
           <Col key={dish.id}>
             <Card className="h-100">
               <Card.Body>
-                <Card.Title as="h2" className="h4">{dish.name}</Card.Title>
+                <Card.Title as="h3" className="h4">{dish.name}</Card.Title>
                 <p>{dish.country}</p>
                 <Card.Text>{dish.description}</Card.Text>
                 <Button as={Link} to={'/dishes/' + dish.id}>View dish</Button>
@@ -71,6 +73,7 @@ export default function SavedDishesPage({ user }) {
           </Col>
         ))}
       </Row>
+      <SavedRestaurants user={user} />
     </>
   );
 }
