@@ -39,6 +39,36 @@ try {
         echo json_encode(['offerings' => $offerings], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         exit;
     }
+    $action = $_POST['action'] ?? 'save';
+    if (!in_array($action, ['save', 'remove'], true)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Choose a save or remove action.']);
+        exit;
+    }
+    if ($action === 'remove') {
+        $offeringId = filter_var($_POST['offeringId'] ?? null, FILTER_VALIDATE_INT);
+        if ($offeringId === false || $offeringId < 1) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Choose a restaurant dish to remove.']);
+            exit;
+        }
+        $connection->begin_transaction();
+        $offering = $connection->execute_query(
+            'SELECT id FROM offerings WHERE id = ? AND restaurantId = ? FOR UPDATE',
+            [$offeringId, $restaurant['id']]
+        )->fetch_assoc();
+        if (!$offering) {
+            $connection->rollback();
+            http_response_code(404);
+            echo json_encode(['error' => 'Restaurant dish not found.']);
+            exit;
+        }
+        $connection->execute_query('DELETE FROM offering_ratings WHERE offeringId = ?', [$offeringId]);
+        $connection->execute_query('DELETE FROM offerings WHERE id = ? AND restaurantId = ?', [$offeringId, $restaurant['id']]);
+        $connection->commit();
+        echo json_encode(['removedId' => $offeringId]);
+        exit;
+    }
     if (!isset($_POST['dishId'], $_POST['price']) || !is_string($_POST['dishId']) || !is_string($_POST['price']) || !is_string($_POST['image'] ?? '')) {
         http_response_code(400);
         echo json_encode(['error' => 'Choose a dish and enter its price.']);
@@ -72,7 +102,8 @@ try {
     $offering['price'] = (float) $offering['price'];
     echo json_encode(['offering' => $offering], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {
+    if (isset($connection)) $connection->rollback();
     http_response_code(500);
     error_log($error->getMessage());
-    echo json_encode(['error' => 'Could not load or save your dishes. Please try again.']);
+    echo json_encode(['error' => 'Could not load or update your dishes. Please try again.']);
 }

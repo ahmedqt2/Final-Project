@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Form, Modal, Row } from 'react-bootstrap';
 
 export default function RestaurantDishes({ restaurant, dishes }) {
   const [offerings, setOfferings] = useState(null);
@@ -7,6 +7,7 @@ export default function RestaurantDishes({ restaurant, dishes }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [removing, setRemoving] = useState(null);
   const localDishes = dishes.filter((dish) => dish.countryId === restaurant.countryId);
   const selected = offerings?.find((item) => item.dishId === dishId);
   const currency = { italy: 'EUR', france: 'EUR', tunisia: 'TND', turkey: 'TRY', mexico: 'MXN', syria: 'SYP', japan: 'JPY' }[restaurant.countryId];
@@ -39,6 +40,29 @@ export default function RestaurantDishes({ restaurant, dishes }) {
       if (!response.ok) throw new Error(data.error || 'Could not save the dish.');
       setOfferings((current) => [...current.filter((item) => item.dishId !== data.offering.dishId), data.offering]);
       setMessage('Dish saved.');
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeDish() {
+    if (busy || !removing) return;
+    setBusy(true);
+    setError('');
+    setMessage('');
+    const fields = new FormData();
+    fields.set('action', 'remove');
+    fields.set('offeringId', removing.id);
+    try {
+      const response = await fetch('/api/offerings.php', { method: 'POST', body: fields });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not remove the dish.');
+      setOfferings((current) => current.filter((item) => item.id !== data.removedId));
+      if (dishId === removing.dishId) setDishId('');
+      setRemoving(null);
+      setMessage('Dish removed from your restaurant.');
     } catch (error) {
       setError(error.message);
     } finally {
@@ -83,6 +107,7 @@ export default function RestaurantDishes({ restaurant, dishes }) {
                   <Card.Body>
                     <Card.Title as="h3" className="h5">{dishes.find((dish) => dish.id === item.dishId)?.name}</Card.Title>
                     <Card.Text>{item.price.toFixed(2)} {currency}</Card.Text>
+                    <Button variant="outline-danger" disabled={busy} onClick={() => { setError(''); setMessage(''); setRemoving(item); }}>Remove dish</Button>
                   </Card.Body>
                 </Card>
               </Col>
@@ -90,6 +115,17 @@ export default function RestaurantDishes({ restaurant, dishes }) {
           </Row>
         </>
       )}
+      <Modal show={removing !== null} onHide={() => { if (!busy) setRemoving(null); }} centered>
+        <Modal.Header><Modal.Title>Remove restaurant dish?</Modal.Title></Modal.Header>
+        <Modal.Body>
+          <p>This removes the dish from your restaurant and deletes its restaurant-specific ratings. The dish remains in the main catalog.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" disabled={busy} onClick={() => setRemoving(null)}>Cancel</Button>
+          <Button variant="danger" disabled={busy} onClick={removeDish}>{busy ? 'Removing...' : 'Remove dish'}</Button>
+        </Modal.Footer>
+      </Modal>
     </section>
   );
 }
