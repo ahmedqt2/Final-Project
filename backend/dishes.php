@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 try {
     require __DIR__ . '/db.php';
-    $result = $connection->query('SELECT id, countryId, name, description FROM dishes ORDER BY id');
+    $result = $connection->query('SELECT id, countryId, name, description, image FROM dishes ORDER BY id');
     $dishes = $result->fetch_all(MYSQLI_ASSOC);
     echo json_encode($dishes, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {

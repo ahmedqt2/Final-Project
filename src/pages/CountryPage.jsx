@@ -20,6 +20,7 @@ export default function CountryPage({ countries, dishes }) {
         {localDishes.map((dish) => (
           <Col key={dish.id}>
             <Card className="h-100">
+              {dish.image && <Card.Img variant="top" className="dish-photo" src={dish.image} alt={dish.name} loading="lazy" />}
               <Card.Body>
                 <Card.Title as="h2" className="h4">{dish.name}</Card.Title>
                 <Card.Text>{dish.description}</Card.Text>

@@ -17,6 +17,7 @@ export default function DishPage({ countries, dishes, user }) {
     <>
       <Link to={'/countries/' + country.id}>Back to {country.name}</Link>
       <Card className="mt-4">
+        {dish.image && <Card.Img variant="top" className="dish-cover" src={dish.image} alt={dish.name} />}
         <Card.Body>
           <p className="text-body-secondary">{country.name}</p>
           <h1>{dish.name}</h1>

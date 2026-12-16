@@ -29,7 +29,7 @@ try {
     }
     if ($method === 'GET') {
         $dishes = $connection->execute_query(
-            'SELECT d.id, d.name, d.description, c.name AS country
+            'SELECT d.id, d.name, d.description, d.image, c.name AS country
              FROM saved_dishes s JOIN dishes d ON d.id = s.dishId
              JOIN countries c ON c.id = d.countryId
              WHERE s.userId = ? ORDER BY d.name, d.id', [$user['id']]

@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS dishes (
   countryId VARCHAR(50) NOT NULL,
   name VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
+  image VARCHAR(2000) NOT NULL DEFAULT '',
   FOREIGN KEY (countryId) REFERENCES countries(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

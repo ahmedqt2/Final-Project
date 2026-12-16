@@ -62,6 +62,7 @@ export default function SavedDishesPage({ user }) {
         {dishes.map((dish) => (
           <Col key={dish.id}>
             <Card className="h-100">
+              {dish.image && <Card.Img variant="top" className="dish-photo" src={dish.image} alt={dish.name} loading="lazy" />}
               <Card.Body>
                 <Card.Title as="h3" className="h4">{dish.name}</Card.Title>
                 <p>{dish.country}</p>

@@ -49,6 +49,7 @@ export default function SearchPage({ countries, dishes }) {
                 {matchingDishes.map((dish) => (
                   <Col key={dish.id}>
                     <Card className="h-100">
+                      {dish.image && <Card.Img variant="top" className="dish-photo" src={dish.image} alt={dish.name} loading="lazy" />}
                       <Card.Body>
                         <Card.Title as="h3" className="h4">{dish.name}</Card.Title>
                         <p>{countries.find((country) => country.id === dish.countryId)?.name}</p>

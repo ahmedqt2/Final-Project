@@ -1,0 +1,67 @@
+/* Bootstrap handles the layout. These rules give TasteJourney its colors. */
+:root {
+  --bs-body-bg: #f7f4ed;
+  --bs-body-color: #243d32;
+  --bs-secondary-color: #6c7468;
+  --bs-border-color: #dfd4c2;
+  --bs-link-color: #a84025;
+  --bs-link-color-rgb: 168, 64, 37;
+  --bs-link-hover-color: #80311c;
+  --bs-link-hover-color-rgb: 128, 49, 28;
+  --bs-primary-rgb: 180, 72, 42;
+}
+
+body { background: var(--bs-body-bg); }
+h1, h2, h3, .navbar-brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+p { line-height: 1.65; }
+a { text-underline-offset: 4px; }
+.navbar { --bs-navbar-brand-color: #243d32; background: #faf7f0 !important; padding-block: 1rem; }
+.navbar-brand { font-size: 1.65rem; }
+.navbar .nav-link { color: #243d32; }
+.navbar .nav-link.active { color: #a84025; text-decoration: underline; text-underline-offset: 8px; }
+.btn { border-radius: 8px; font-weight: 600; }
+.btn-primary {
+  --bs-btn-bg: #b4482a;
+  --bs-btn-border-color: #b4482a;
+  --bs-btn-hover-bg: #963a22;
+  --bs-btn-hover-border-color: #963a22;
+  --bs-btn-active-bg: #80311c;
+  --bs-btn-active-border-color: #80311c;
+  --bs-btn-disabled-bg: #b4482a;
+  --bs-btn-disabled-border-color: #b4482a;
+}
+.btn-outline-primary {
+  --bs-btn-color: #243d32;
+  --bs-btn-border-color: #c8a67f;
+  --bs-btn-hover-bg: #b4482a;
+  --bs-btn-hover-border-color: #b4482a;
+  --bs-btn-active-bg: #963a22;
+  --bs-btn-active-border-color: #963a22;
+}
+.btn-link { --bs-btn-color: #a84025; --bs-btn-hover-color: #80311c; }
+.card { --bs-card-bg: #fffdf8; --bs-card-border-radius: 14px; box-shadow: 0 3px 10px #243d3208; }
+.form-control, .form-select { background-color: #fffdf8; }
+.form-control:focus, .form-select:focus { border-color: #b4482a; box-shadow: 0 0 0 0.2rem #b4482a26; }
+
+.home-hero {
+  background: linear-gradient(90deg, #f7f4ed 0%, #f7f4edf0 34%, #f7f4ed00 72%), url('/images/food-hero.png') center / cover;
+  border-radius: 14px;
+  padding: 3rem 2rem;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+}
+.hero-copy { max-width: 540px; }
+.hero-copy h1 { font-size: clamp(2.3rem, 4.5vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; }
+.hero-copy .form-control { min-width: 0; }
+.destination-card { overflow: hidden; }
+.destination-card .card-img-top { height: 180px; object-fit: cover; }
+.dish-photo { height: 220px; object-fit: cover; }
+.dish-cover { max-height: 420px; object-fit: cover; }
+.food-map { height: 350px; min-height: 280px; background: #f7f4ed; }
+
+@media (max-width: 767px) {
+  .home-hero { padding: 2rem 1.25rem; padding-bottom: 12rem; background-position: 65% bottom; background-size: auto 100%; background-image: linear-gradient(#f7f4ed 0%, #f7f4edf5 48%, #f7f4ed00 85%), url('/images/food-hero.png'); }
+  .hero-copy { max-width: 100%; }
+  .food-map { height: 280px; }
+}

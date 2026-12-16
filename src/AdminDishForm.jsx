@@ -11,6 +11,12 @@ export default function AdminDishForm({ countries, onDishAdded }) {
     if (busy) return;
     const form = event.currentTarget;
     const fields = new FormData(form);
+    const photo = fields.get('image');
+    if (photo && photo.size > 2 * 1024 * 1024) {
+      setError('Choose a photo up to 2 MB.');
+      setMessage('');
+      return;
+    }
     setBusy(true);
     setError('');
     setMessage('');
@@ -35,7 +41,7 @@ export default function AdminDishForm({ countries, onDishAdded }) {
         <p>Add a traditional dish to a country's catalog.</p>
         {error && <Alert variant="danger">{error}</Alert>}
         {message && <Alert variant="success" role="status">{message}</Alert>}
-        <Form onSubmit={saveDish}>
+        <Form onSubmit={saveDish} encType="multipart/form-data">
           <Row className="g-3 mb-3">
             <Col md={4}>
               <Form.Group controlId="admin-dish-country">
@@ -56,6 +62,11 @@ export default function AdminDishForm({ countries, onDishAdded }) {
           <Form.Group controlId="admin-dish-description" className="mb-3">
             <Form.Label>Short description or history</Form.Label>
             <Form.Control as="textarea" rows={3} name="description" maxLength={2000} required disabled={busy} />
+          </Form.Group>
+          <Form.Group controlId="admin-dish-image" className="mb-3">
+            <Form.Label>Dish photo (optional)</Form.Label>
+            <Form.Control name="image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} />
+            <Form.Text>JPEG, PNG or WebP, up to 2 MB.</Form.Text>
           </Form.Group>
           <Button type="submit" disabled={busy || countries.length === 0}>{busy ? 'Saving...' : 'Add dish'}</Button>
         </Form>
