@@ -46,6 +46,10 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
+  function addDishToCatalog(dish) {
+    setDishes((currentDishes) => [...currentDishes, dish]);
+  }
+
   async function logout() {
     if (loggingOut) return;
     setLoggingOut(true);
@@ -102,7 +106,7 @@ export default function App() {
           <Route path="/account" element={<AccountPage user={user} onLogin={setUser} />} />
           <Route path="/saved" element={<SavedDishesPage user={user} />} />
           <Route path="/manage" element={<ManagePage user={user} countries={countries} dishes={dishes} />} />
-          <Route path="/admin" element={<AdminPage user={user} />} />
+          <Route path="/admin" element={<AdminPage user={user} countries={countries} onDishAdded={addDishToCatalog} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         )}

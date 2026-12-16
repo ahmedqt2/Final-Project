@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Alert, Badge, Button, Card, Stack } from 'react-bootstrap';
+import AdminDishForm from '../AdminDishForm.jsx';
 
-export default function AdminPage({ user }) {
+export default function AdminPage({ user, countries, onDishAdded }) {
   const [restaurants, setRestaurants] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -51,7 +52,9 @@ export default function AdminPage({ user }) {
 
   return (
     <>
-      <h1>Restaurant review</h1>
+      <h1 className="mb-4">Administration</h1>
+      <AdminDishForm countries={countries} onDishAdded={onDishAdded} />
+      <h2>Restaurant review</h2>
       <p>Check each restaurant's Google Maps listing before approving it. Pending submissions appear first.</p>
       {error && <Alert variant="danger">{error}</Alert>}
       {message && <Alert variant="success" role="status">{message}</Alert>}
@@ -61,7 +64,7 @@ export default function AdminPage({ user }) {
           {restaurants.map((restaurant) => (
             <Card key={restaurant.id} className="mb-3">
               <Card.Body>
-                <Card.Title as="h2">{restaurant.name}</Card.Title>
+                <Card.Title as="h3">{restaurant.name}</Card.Title>
                 <p>{restaurant.city}, {restaurant.country} — {restaurant.address}</p>
                 <p>Owner: {restaurant.ownerName} ({restaurant.ownerEmail})</p>
                 <p>Status: <Badge bg="secondary">{restaurant.status}</Badge></p>
