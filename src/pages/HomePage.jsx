@@ -3,16 +3,10 @@ import { Link, useNavigate } from 'react-router';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
 import WorldMap from '../WorldMap.jsx';
 
-const foodPhotos = {
-  italy: '/images/pizza.jpg', japan: '/images/sushi.jpg',
-  tunisia: '/images/couscous.png', france: '/images/croissant.jpg',
-};
-
 export default function HomePage({ countries, dishes }) {
   const navigate = useNavigate();
   const [selectedCountry, setSelectedCountry] = useState(null);
   const selectedDish = dishes.find((dish) => dish.countryId === selectedCountry?.id);
-  const destinations = countries.filter((country) => foodPhotos[country.id]);
 
   function search(event) {
     event.preventDefault();
@@ -83,22 +77,25 @@ export default function HomePage({ countries, dishes }) {
         </Row>
       </section>
 
-      {destinations.length > 0 && (
+      {countries.length > 0 && (
         <section aria-labelledby="destination-heading">
           <h2 id="destination-heading" className="mb-4">A taste of your next destination</h2>
           <Row xs={1} sm={2} lg={4} className="g-3">
-            {destinations.map((country) => (
+            {countries.map((country) => {
+              const dish = dishes.find((item) => item.countryId === country.id);
+              return (
               <Col key={country.id}>
                 <Card className="destination-card h-100">
-                  <Card.Img variant="top" src={dishes.find((dish) => dish.countryId === country.id)?.image || foodPhotos[country.id]} alt={'Food inspiration from ' + country.name} loading="lazy" />
+                  {dish?.image && <Card.Img variant="top" src={dish.image} alt={dish.name} loading="lazy" />}
                   <Card.Body>
                     <Card.Title as="h3">{country.name}</Card.Title>
-                    <Card.Text>{dishes.find((dish) => dish.countryId === country.id)?.name || 'Discover local food'}</Card.Text>
+                    <Card.Text>{dish?.name || 'Discover local food'}</Card.Text>
                     <Link className="stretched-link" to={'/countries/' + country.id}>Explore {country.name}</Link>
                   </Card.Body>
                 </Card>
               </Col>
-            ))}
+              );
+            })}
           </Row>
         </section>
       )}

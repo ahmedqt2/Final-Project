@@ -80,7 +80,7 @@ export default function App() {
               <Nav.Link as={NavLink} to="/" eventKey="/" end>Home</Nav.Link>
               <Nav.Link as={NavLink} to="/search" eventKey="/search">Search</Nav.Link>
               <Nav.Link as={NavLink} to="/account" eventKey="/account">Account</Nav.Link>
-              <Nav.Link as={NavLink} to="/saved" eventKey="/saved">Saved places</Nav.Link>
+              <Nav.Link as={NavLink} to="/saved" eventKey="/saved">Saved </Nav.Link>
               {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage" eventKey="/manage">My restaurant</Nav.Link>}
               {user?.role === 'admin' && <Nav.Link as={NavLink} to="/admin" eventKey="/admin">Admin</Nav.Link>}
             </Nav>

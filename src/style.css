@@ -44,7 +44,7 @@ a { text-underline-offset: 4px; }
 .form-control:focus, .form-select:focus { border-color: #b4482a; box-shadow: 0 0 0 0.2rem #b4482a26; }
 
 .home-hero {
-  background: linear-gradient(90deg, #f7f4ed 0%, #f7f4edf0 34%, #f7f4ed00 72%), url('/images/food-hero.png') center / cover;
+  background: linear-gradient(90deg, #f7f4ed 0%, #f7f4edf0 34%, #f7f4ed00 72%), url('/img/NeapolitanPizza.webp') center / cover;
   border-radius: 14px;
   padding: 3rem 2rem;
   min-height: 410px;
@@ -61,7 +61,7 @@ a { text-underline-offset: 4px; }
 .food-map { height: 350px; min-height: 280px; background: #f7f4ed; }
 
 @media (max-width: 767px) {
-  .home-hero { padding: 2rem 1.25rem; padding-bottom: 12rem; background-position: 65% bottom; background-size: auto 100%; background-image: linear-gradient(#f7f4ed 0%, #f7f4edf5 48%, #f7f4ed00 85%), url('/images/food-hero.png'); }
+  .home-hero { padding: 2rem 1.25rem; padding-bottom: 12rem; background-position: 65% bottom; background-size: auto 100%; background-image: linear-gradient(#f7f4ed 0%, #f7f4edf5 48%, #f7f4ed00 85%), url('/img/NeapolitanPizza.webp'); }
   .hero-copy { max-width: 100%; }
   .food-map { height: 280px; }
 }

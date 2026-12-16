@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@smastrom/react-rating/style.css';
 import 'leaflet/dist/leaflet.css';
+import './style.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
