@@ -34,7 +34,9 @@ function MapSize() {
   const map = useMap();
   useEffect(() => {
     function fitWidth() {
-      map.setMinZoom(Math.log2(map.getSize().x / 256));
+      const zoom = Math.log2(map.getSize().x / 256);
+      map.setMinZoom(zoom);
+      map.setZoom(zoom);
     }
     fitWidth();
     map.on('resize', fitWidth);

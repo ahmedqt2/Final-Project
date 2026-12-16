@@ -67,27 +67,30 @@ export default function App() {
 
   return (
     <>
-      <Navbar bg="light" className="border-bottom">
+      <Navbar bg="light" expand="lg" collapseOnSelect className="border-bottom">
         <Container>
           <Navbar.Brand as={Link} to="/">TasteJourney</Navbar.Brand>
-          <Nav>
-            <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
-            <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
-            <Nav.Link as={NavLink} to="/account">Account</Nav.Link>
-            <Nav.Link as={NavLink} to="/saved">Saved places</Nav.Link>
-            {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage">My restaurant</Nav.Link>}
-            {user?.role === 'admin' && <Nav.Link as={NavLink} to="/admin">Admin</Nav.Link>}
-          </Nav>
-          {user && <div className="d-flex align-items-center gap-2">
-            <Navbar.Text>Logged in as {user.name}</Navbar.Text>
-            <Button variant="outline-secondary" size="sm" onClick={logout} disabled={loggingOut}>
-              {loggingOut ? 'Logging out...' : 'Log out'}
-            </Button>
-          </div>}
+          <Navbar.Toggle aria-controls="main-navigation" />
+          <Navbar.Collapse id="main-navigation">
+            <Nav className="me-lg-auto">
+              <Nav.Link as={NavLink} to="/" eventKey="/" end>Home</Nav.Link>
+              <Nav.Link as={NavLink} to="/search" eventKey="/search">Search</Nav.Link>
+              <Nav.Link as={NavLink} to="/account" eventKey="/account">Account</Nav.Link>
+              <Nav.Link as={NavLink} to="/saved" eventKey="/saved">Saved places</Nav.Link>
+              {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage" eventKey="/manage">My restaurant</Nav.Link>}
+              {user?.role === 'admin' && <Nav.Link as={NavLink} to="/admin" eventKey="/admin">Admin</Nav.Link>}
+            </Nav>
+            {user && <div className="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+              <Navbar.Text className="text-break">Logged in as {user.name}</Navbar.Text>
+              <Button variant="outline-secondary" size="sm" onClick={logout} disabled={loggingOut}>
+                {loggingOut ? 'Logging out...' : 'Log out'}
+              </Button>
+            </div>}
+          </Navbar.Collapse>
         </Container>
       </Navbar>
 
-      <Container as="main" className="py-5">
+      <Container as="main" className="py-4 py-md-5 text-break">
         {logoutError && <Alert variant="danger">{logoutError}</Alert>}
         {error ? <Alert variant="danger">{error} Check that PHP and MySQL are running.</Alert>
           : countries === null || dishes === null || sessionLoading ? <p role="status">Loading TasteJourney...</p> : (

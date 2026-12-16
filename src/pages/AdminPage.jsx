@@ -66,7 +66,7 @@ export default function AdminPage({ user }) {
                 <p>Owner: {restaurant.ownerName} ({restaurant.ownerEmail})</p>
                 <p>Status: <Badge bg="secondary">{restaurant.status}</Badge></p>
                 <p><a href={restaurant.mapsUrl} target="_blank" rel="noreferrer">Check Google Maps</a></p>
-                <Stack direction="horizontal" gap={2}>
+                <Stack direction="horizontal" gap={2} className="flex-wrap">
                   <Button variant="success" disabled={busy || restaurant.status === 'approved'} onClick={() => changeStatus(restaurant.id, 'approved')}>Approve</Button>
                   <Button variant="outline-danger" disabled={busy || restaurant.status === 'rejected'} onClick={() => changeStatus(restaurant.id, 'rejected')}>Reject</Button>
                 </Stack>

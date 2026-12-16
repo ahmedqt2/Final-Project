@@ -66,8 +66,10 @@ export default function SavedDishesPage({ user }) {
                 <Card.Title as="h3" className="h4">{dish.name}</Card.Title>
                 <p>{dish.country}</p>
                 <Card.Text>{dish.description}</Card.Text>
-                <Button as={Link} to={'/dishes/' + dish.id}>View dish</Button>
-                <Button className="ms-2" variant="outline-secondary" disabled={busy} onClick={() => removeDish(dish.id)} aria-label={'Remove ' + dish.name + ' from saved dishes'}>Remove</Button>
+                <div className="d-flex flex-wrap gap-2">
+                  <Button as={Link} to={'/dishes/' + dish.id}>View dish</Button>
+                  <Button variant="outline-secondary" disabled={busy} onClick={() => removeDish(dish.id)} aria-label={'Remove ' + dish.name + ' from saved dishes'}>Remove</Button>
+                </div>
               </Card.Body>
             </Card>
           </Col>

@@ -88,7 +88,7 @@ export default function DishRestaurants({ dish, country, user }) {
             {visibleListings.map((listing) => (
               <Col key={listing.id}>
                 <Card className="h-100">
-                  {listing.image && <Card.Img variant="top" src={listing.image} alt={dish.name + ' at ' + listing.restaurantName} />}
+                  {listing.image && <Card.Img variant="top" className="object-fit-cover" style={{ height: 220 }} src={listing.image} alt={dish.name + ' at ' + listing.restaurantName} />}
                   <Card.Body>
                     <Card.Title as="h3" className="h5">{listing.restaurantName}</Card.Title>
                     <p>{listing.city} — {listing.address}</p>

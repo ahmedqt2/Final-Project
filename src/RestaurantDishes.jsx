@@ -103,7 +103,7 @@ export default function RestaurantDishes({ restaurant, dishes }) {
             {offerings.map((item) => (
               <Col key={item.id}>
                 <Card className="h-100">
-                  {item.image && <Card.Img variant="top" src={item.image} alt={dishes.find((dish) => dish.id === item.dishId)?.name || 'Dish'} />}
+                  {item.image && <Card.Img variant="top" className="object-fit-cover" style={{ height: 220 }} src={item.image} alt={dishes.find((dish) => dish.id === item.dishId)?.name || 'Dish'} />}
                   <Card.Body>
                     <Card.Title as="h3" className="h5">{dishes.find((dish) => dish.id === item.dishId)?.name}</Card.Title>
                     <Card.Text>{item.price.toFixed(2)} {currency}</Card.Text>
