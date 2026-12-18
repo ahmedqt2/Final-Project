@@ -1,6 +1,6 @@
 /* Bootstrap handles the layout. These rules give TasteJourney its colors. */
 :root {
-  --bs-body-bg: #f7f4ed;
+  --bs-body-bg: #ff8000;
   --bs-body-color: #243d32;
   --bs-secondary-color: #6c7468;
   --bs-border-color: #dfd4c2;
@@ -11,7 +11,13 @@
   --bs-primary-rgb: 180, 72, 42;
 }
 
-body { background: var(--bs-body-bg); }
+body {
+  min-height: 100vh;
+  background-image: url('/img/home-background-long.png');
+  background-position: center top;
+  background-size: cover;
+  background-attachment: scroll;
+}
 h1, h2, h3, .navbar-brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
 p { line-height: 1.65; }
 a { text-underline-offset: 4px; }
@@ -64,4 +70,19 @@ a { text-underline-offset: 4px; }
   .home-hero { padding: 2rem 1.25rem; padding-bottom: 12rem; background-position: 65% bottom; background-size: auto 100%; background-image: linear-gradient(#f7f4ed 0%, #f7f4edf5 48%, #f7f4ed00 85%), url('/img/NeapolitanPizza.webp'); }
   .hero-copy { max-width: 100%; }
   .food-map { height: 280px; }
+}
+.page-panel {
+  background-color: #fff4e5;
+  border: 1px solid #d8b58f;
+  border-radius: 14px;
+  padding: 24px;
+}
+.home-hero,
+.country-section,
+.destination-section,
+.dish-section {
+  background: #fff4e5;
+  border: 1px solid #d8b58f;
+  border-radius: 14px;
+  padding: 24px;
 }

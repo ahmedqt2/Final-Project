@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Route, Routes, useNavigate } from 'react-router';
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { Alert, Button, Container, Nav, Navbar } from 'react-bootstrap';
 import HomePage from './pages/HomePage.jsx';
 import CountryPage from './pages/CountryPage.jsx';
@@ -12,6 +12,7 @@ import SavedDishesPage from './pages/SavedDishesPage.jsx';
 import SearchPage from './pages/SearchPage.jsx';
 
 export default function App() {
+  const location = useLocation();
   const navigate = useNavigate();
   const [countries, setCountries] = useState(null);
   const [dishes, setDishes] = useState(null);
@@ -80,7 +81,7 @@ export default function App() {
               <Nav.Link as={NavLink} to="/" eventKey="/" end>Home</Nav.Link>
               <Nav.Link as={NavLink} to="/search" eventKey="/search">Search</Nav.Link>
               <Nav.Link as={NavLink} to="/account" eventKey="/account">Account</Nav.Link>
-              <Nav.Link as={NavLink} to="/saved" eventKey="/saved">Saved </Nav.Link>
+              <Nav.Link as={NavLink} to="/saved" eventKey="/saved">Saved places</Nav.Link>
               {user?.role === 'owner' && <Nav.Link as={NavLink} to="/manage" eventKey="/manage">My restaurant</Nav.Link>}
               {user?.role === 'admin' && <Nav.Link as={NavLink} to="/admin" eventKey="/admin">Admin</Nav.Link>}
             </Nav>
@@ -94,7 +95,7 @@ export default function App() {
         </Container>
       </Navbar>
 
-      <Container as="main" className="py-4 py-md-5 text-break">
+      <Container as="main" className={'py-4 py-md-5 text-break' + (location.pathname === '/' ? '' : ' page-panel my-4 my-md-5')}>
         {logoutError && <Alert variant="danger">{logoutError}</Alert>}
         {error ? <Alert variant="danger">{error} Check that PHP and MySQL are running.</Alert>
           : countries === null || dishes === null || sessionLoading ? <p role="status">Loading TasteJourney...</p> : (

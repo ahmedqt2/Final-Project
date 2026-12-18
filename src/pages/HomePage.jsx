@@ -30,7 +30,7 @@ export default function HomePage({ countries, dishes }) {
         </div>
       </section>
 
-      <section className="my-5" aria-labelledby="country-heading">
+      <section className="country-section my-5" aria-labelledby="country-heading">
         <h2 id="country-heading">Choose a country</h2>
         <p className="text-body-secondary">Explore the highlighted countries, or choose a destination below.</p>
         {countries.length === 0 && <p>No countries have been added yet.</p>}
@@ -78,7 +78,7 @@ export default function HomePage({ countries, dishes }) {
       </section>
 
       {countries.length > 0 && (
-        <section aria-labelledby="destination-heading">
+        <section className="destination-section" aria-labelledby="destination-heading">
           <h2 id="destination-heading" className="mb-4">A taste of your next destination</h2>
           <Row xs={1} sm={2} lg={4} className="g-3">
             {countries.map((country) => {

@@ -53,7 +53,6 @@ export default function WorldMap({ countries }) {
 
   return (
     <>
-      <p>Click a blue country to explore its dishes. You can also use the country buttons below.</p>
       <MapContainer
         center={[20, 0]}
         zoom={1}
@@ -62,21 +61,20 @@ export default function WorldMap({ countries }) {
         maxBounds={[[-85, -180], [85, 180]]}
         maxBoundsViscosity={1}
         scrollWheelZoom={false}
-        className="border rounded mb-3"
-        style={{ height: 'min(55vw, 480px)', minHeight: 280, background: '#b9dce8' }}
+        className="food-map rounded"
         aria-label="World food map"
       >
         <MapSize />
         <GeoJSON
           data={{ type: 'FeatureCollection', features: countriesOnMap }}
           interactive={false}
-          style={{ color: '#ffffff', weight: 0.5, fillColor: '#f4f1e9', fillOpacity: 1 }}
+          style={{ color: '#f7f4ed', weight: 0.5, fillColor: '#e6d9c0', fillOpacity: 1 }}
           attribution="Country boundaries: Natural Earth"
         />
         <GeoJSON
           key={countries.map((country) => country.id).join(',')}
           data={{ type: 'FeatureCollection', features: availableShapes }}
-          style={{ color: '#ffffff', weight: 1, fillColor: '#0d6efd', fillOpacity: 0.8 }}
+          style={{ color: '#fffdf8', weight: 1, fillColor: '#819b62', fillOpacity: 1 }}
           onEachFeature={(shape, layer) => {
             const country = countries.find((item) => mapIds[item.id] === shape.id);
             layer.bindTooltip(country.name);
